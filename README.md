@@ -1,4 +1,9 @@
-> **Looking for the IEEE Transactions on Smart Grid paper code?** It lives in [`tsg/`](tsg/) (residual EV-charging policy behind an exact QP safety layer; code, saved policies, results, paper source). The rest of this repository is the earlier federated V2G project.
+## Repository map
+
+| Folder | What it is |
+|---|---|
+| [`tsg/`](tsg/) | **IEEE Trans. Smart Grid manuscript**: residual EV-charging policy trained through a differentiable feeder twin, deployed behind an exact QP safety layer and audited by an exact AC solver (IEEE-33/69 x JPL/Caltech). Code, saved policies, raw results, analysis tables and paper source. Start at [`tsg/README.md`](tsg/README.md). |
+| repository root (`pifsrl/`, `sample.py`, `scripts/`, `docs/`, ...) | The earlier **federated V2G safe-RL project** (IEEE-33 only), described below. |
 
 # Physics-Informed Federated Safe RL for V2G Coordination
 

@@ -1,0 +1,135 @@
+{
+ "world": "ieee69_jpl",
+ "attack": "demand under-report 0.15",
+ "shift": "1.45,1.0",
+ "per_policy": [
+  {
+   "policy_seed": 0,
+   "served_benign": 0.640162331154522,
+   "served_attacked": 0.5304047176122625,
+   "mean_service_loss_pp": 10.975761354225956,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.01484375,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 1,
+   "served_benign": 0.6394125867445046,
+   "served_attacked": 0.5289553665279393,
+   "mean_service_loss_pp": 11.045722021656527,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.01171875,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 2,
+   "served_benign": 0.6410835305504117,
+   "served_attacked": 0.5311755250007936,
+   "mean_service_loss_pp": 10.990800554961805,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.011197916666666665,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 3,
+   "served_benign": 0.6393142081497837,
+   "served_attacked": 0.5294709872519483,
+   "mean_service_loss_pp": 10.984322089783538,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.014322916666666666,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 4,
+   "served_benign": 0.6408513301719005,
+   "served_attacked": 0.5308951592106441,
+   "mean_service_loss_pp": 10.995617096125628,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.01171875,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 5,
+   "served_benign": 0.6413469188691104,
+   "served_attacked": 0.5325199705416581,
+   "mean_service_loss_pp": 10.88269483274524,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.01171875,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 6,
+   "served_benign": 0.6394871764681411,
+   "served_attacked": 0.5299586816741434,
+   "mean_service_loss_pp": 10.95284947939978,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.014322916666666666,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 7,
+   "served_benign": 0.6414538557037031,
+   "served_attacked": 0.532071036674518,
+   "mean_service_loss_pp": 10.938281902918513,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.011197916666666665,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 8,
+   "served_benign": 0.6386305181486123,
+   "served_attacked": 0.5282743506973449,
+   "mean_service_loss_pp": 11.035616745126756,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.011197916666666665,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 9,
+   "served_benign": 0.6398935438028882,
+   "served_attacked": 0.5305911200128737,
+   "mean_service_loss_pp": 10.93024237900146,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0010416666666666667,
+   "viol_attacked": 0.0010416666666666667,
+   "duty_benign": 0.01484375,
+   "duty_attacked": 0.9895833333333333
+  }
+ ],
+ "pooled_mean_loss_pp": 10.973190845594523,
+ "pooled_episode_bootstrap_95_pp": [
+  10.212353360436076,
+  11.772965426317327
+ ],
+ "episodes_with_loss": 200,
+ "n_episodes": 200,
+ "note": "Evaluation only. Pooled interval resamples episodes across policies (does not capture feeder-level uncertainty)."
+}

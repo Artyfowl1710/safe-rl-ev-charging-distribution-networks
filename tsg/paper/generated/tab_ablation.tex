@@ -1,0 +1,10 @@
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\caption{Ablations, 10 seeds each. Change against the reference with seed-level 95\% $t$-CI; ``dead'' counts seeds whose policy never moved from the reference (zero training signal). Rows marked $^\dagger$ have missing entries where the run was not made.}\label{tab:abl}
+\begin{tabular}{@{}lcccc@{}}\toprule Variant & IEEE-33/JPL & dead & IEEE-69/JPL & dead \\\midrule
+Default (residual margin, $\beta{=}1$) & -7.80\% [-8.11, -7.49] & 0 & -2.05\% [-2.11, -1.99] & 0 \\
+$\beta{=}0.5$ $^\dagger$ & -4.99\% [-5.11, -4.86] & 0 & -- & -- \\
+Ray-scaling restoration & -7.81\% [-8.02, -7.59] & 0 & -0.90\% [-1.07, -0.73] & 0 \\
+v1 protocol (legacy init, inclusive clamp) & -4.76\% [-5.96, -3.56] & 1 & -1.54\% [-1.92, -1.15] & 1 \\
+Cimmino without final ray scaling & -7.96\% [-8.07, -7.85] & 0 & -1.65\% [-1.71, -1.58] & 0 \\
+Margin from $F_{\rm base}$ only & -7.81\% [-7.92, -7.69] & 0 & -1.99\% [-2.05, -1.93] & 0 \\
+No world-model margin & -7.77\% [-8.13, -7.42] & 0 & -1.53\% [-1.61, -1.44] & 0 \\
+\bottomrule\end{tabular}\end{table*}

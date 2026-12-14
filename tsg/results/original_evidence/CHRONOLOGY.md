@@ -1,0 +1,10 @@
+# Experiment and manuscript chronology
+
+1. **Controller development.** Early physics, conformal, headroom and differentiable-twin studies are in workspace/docs/study. The original commands, findings, and pinned archive hashes remain in workspace/docs/PAPER_COMMANDS.md, FINDINGS.md, and study/MANIFEST.json.
+2. **IEEE full and review batches.** Random and chronological runs across IEEE-33 and IEEE-69 at JPL and Caltech were followed by matched learned baselines, MPC, departure uncertainty, Jacobian and mismatch studies. See workspace/docs/study_new/{full_cuda,matched,review_pack}, associated logs and the per-result index inside Part 1.
+3. **ACM v7.** The nominal and shifted attack library, detector and defence experiments use workspace/results/{acm_full,acm_targeted}. The historical v7 manuscript and tables are preserved together in papers/ACM and its original source ZIP.
+4. **DSN v4 and independent checks.** E20 meter consistency, E21 detector calibration, E22 policy-seed replication and E23 fail-safe calibration are in workspace/results/dsn_new and the complete v4 snapshot. Independent IEEE-69/JPL E22 and IEEE-33/Caltech E23 reruns were recorded on 2026-11-08. Their outputs and logs are separate from the manuscript's table sources.
+5. **Combined-trigger pilot and DSN freeze.** The capped 2026-11-08 pilot compared one-sided and combined triggers with one saved policy and three nominal held-out episodes. Its saved outputs, original log, runner, and exact commands are retained. The frozen v4 package and later merged DSN v5 manuscript snapshot are distinct archive entries.
+6. **Journal audit and master archive.** The journal revision corrected episode-cost units and narrowed duplicate claims. A paired sensitivity script reads saved IEEE records. The final pass verified the full-horizon MPC replan setting and feeder configuration. No simulator runs or training were started for the master archive.
+    
+See audit/LOCAL_PROVENANCE_HISTORY.tsv for exact commit IDs and recorded commit timestamps. Source result episode dates and logged run dates are separate fields. Unretained invocation details remain missing.

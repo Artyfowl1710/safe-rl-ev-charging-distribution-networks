@@ -1,0 +1,83 @@
+{
+  "source": "results\\tsg_departure_full_mpc\\ieee69_caltech_s4_full.json",
+  "episodes": 20,
+  "policy_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "bootstrap_seed": 20261109,
+  "bootstrap_draws": 20000,
+  "learned": {
+    "cost_usd_per_episode": 456.54570165191615,
+    "served_fraction": 0.7245374615785882,
+    "ac_violations_by_policy": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "comparators": {
+    "reference": {
+      "cost_usd_per_episode": 475.92300635005495,
+      "served_fraction": 0.7163476348634978,
+      "ac_violations": 0.0,
+      "learned_vs_baseline": {
+        "difference_usd_per_episode": -19.37730469813877,
+        "difference_pct": -4.0715209056076285,
+        "bootstrap_interval_pct": [
+          -6.707860503005684,
+          -1.7149066791505445
+        ]
+      }
+    },
+    "full_mpc": {
+      "cost_usd_per_episode": 488.57160221068136,
+      "served_fraction": 0.6929384822487175,
+      "ac_violations": 0.0,
+      "learned_vs_baseline": {
+        "difference_usd_per_episode": -32.0259005587652,
+        "difference_pct": -6.555006556634668,
+        "bootstrap_interval_pct": [
+          -9.352147984511905,
+          -4.109971044079321
+        ]
+      }
+    }
+  },
+  "full_mpc_lp_solves": 1212,
+  "full_mpc_lp_failures": 0,
+  "archived_nominal_learned_vs_full_mpc": {
+    "difference_usd_per_episode": -6.136385592048052,
+    "difference_pct": -1.3591154239605885,
+    "bootstrap_interval_pct": [
+      -3.7549784141442597,
+      0.824818534016565
+    ]
+  },
+  "noisy_minus_nominal_learned_mpc_cost_gap": {
+    "mean_usd_per_episode": -25.88951496671715,
+    "bootstrap_interval_usd": [
+      -37.11426490186126,
+      -15.084457086706363
+    ]
+  },
+  "archived_same_noise_max_abs_cost_delta_usd": {
+    "learned_episode_mean": 1.6863076893969264e-05,
+    "reference_episode": 9.056614749169967e-05
+  }
+}

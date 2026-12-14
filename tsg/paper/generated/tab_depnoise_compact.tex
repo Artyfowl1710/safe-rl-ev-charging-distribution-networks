@@ -1,0 +1,7 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}\caption{Departure-time uncertainty: change in cost against the reference when controllers act on a dwell time perturbed by a zero-mean Gaussian error of 0, 30 and 60 min (vehicles still leave on time; the policy was trained with true departures). Exact-AC violations are zero in all cases.}\label{tab:depnoise}
+\begin{tabular}{@{}lcccccc@{}}\toprule & \multicolumn{3}{c}{Proposed} & \multicolumn{3}{c}{MPC-16} \\\cmidrule(lr){2-4}\cmidrule(lr){5-7} Case & 0 & 30 & 60 & 0 & 30 & 60 \\\midrule
+IEEE-33/JPL & $-$7.8\% & $-$6.3\% & $-$4.1\% & $-$3.4\% & $-$1.5\% & +0.1\% \\
+IEEE-69/JPL & $-$2.1\% & $-$1.7\% & $-$1.0\% & +0.5\% & +1.4\% & +2.2\% \\
+IEEE-33/Caltech & $-$1.8\% & $-$1.6\% & $-$0.8\% & +4.0\% & +4.3\% & +6.9\% \\
+IEEE-69/Caltech & $-$5.8\% & $-$5.1\% & $-$4.1\% & $-$3.3\% & $-$0.9\% & +0.7\% \\
+\bottomrule\end{tabular}\end{table}

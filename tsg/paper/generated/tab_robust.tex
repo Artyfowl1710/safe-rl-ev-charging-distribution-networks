@@ -1,0 +1,19 @@
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Robustness map: cost change of the learned policy against the reference rule (\%; negative = cheaper), all behind the QP, 20 test days. Frozen block: saved policies from the main study, evaluated under the stress (load rows give the exact-AC violation-step rate in \% in parentheses; other rows have zero violations). Full-retraining block: policies retrained under the new condition with the full protocol (30 training days, ten seeds, reference re-tuned, zero violations). Short-retraining block: IEEE-33 only, 10 training days or fewer, two seeds, indicative. Departure-error training: range over three noise draws. $^\\dagger$ vs.\ a weaker re-tuned reference. --- = not run.}\label{tab:robust}
+\begin{tabular}{@{}llcccc@{}}\toprule & Condition & IEEE-33/JPL & IEEE-69/JPL & IEEE-33/Caltech & IEEE-69/Caltech \\\midrule
+\multirow{7}{*}{\rotatebox{90}{Frozen}}
+& Nominal (random split) & $-$7.8 & $-$2.1 & $-$1.8 & $-$5.8 \\
+& Second batch (40 new days) & $-$7.7 & $-$2.2 & $-$0.8 & $-$5.1 \\
+& Background load $1.25\times$ & $-$6.8 (0) & $-$1.9 (0) & $-$1.8 (0) & $-$5.4 (0) \\
+& Background load $1.5\times$ & $-$2.9 (3.3) & $-$1.3 (2.5) & $-$1.3 (3.1) & $-$4.8 (2.5) \\
+& Background load $1.75\times$ & $+$0.0 (20.9) & $-$0.1 (19.7) & $-$1.6 (20.3) & $-$3.0 (19.7) \\
+& Departure error 60~min & $-$4.1 & $-$1.0 & $-$0.8 & $-$4.1 \\
+& Other tariff (TOU-EV-4) & $-$8.1 & $-$1.3 & $+$6.4 & $-$5.1 \\\midrule
+\multirow{4}{*}{\rotatebox{90}{\shortstack{Full\\retrain}}}
+& TOU-EV-4 tariff & $-$11.5 & $-$3.1 & $-$2.8 & $-$6.4 \\
+& CAISO real-time tariff & $-$11.4 & $-$2.4 & $-$2.4 & $-$6.5 \\
+& Unmet price $\lambda_u=1$ / $4$ & $-$6.3 / $-$9.2 & $-$1.1 / $-$2.7 & $-$1.4 / $-$3.5 & $-$1.9 / $-$7.0 \\
+& Trained on 60~min departure error & $-$6.3 to $-$6.1 & $-$1.2 to $-$1.0 & $-$2.3 to $-$2.1 & $-$4.7 to $-$4.3 \\\midrule
+\multirow{2}{*}{\rotatebox{90}{\shortstack{Short\\retrain}}}
+& $\lambda_u=0.5$ (10 days) & $-$1.9 & --- & $-$5.6 & --- \\
+& Trained on 2 / 5 / 10 days & $-$5.8 / $-$6.7 / $-$6.9 & --- & $-$4.4$^\dagger$ / $-$1.6 / --- & --- \\
+\bottomrule\end{tabular}\end{table*}

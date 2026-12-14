@@ -1,0 +1,30 @@
+# IEEE v3 tables: provenance = stored JSON in results/original_evidence/ieee_controller_raw_results/full_cuda
+
+- ieee33_jpl_random_residual: ref 755.8, learned 696.8, -7.80% seed CI [-8.11, -7.49], day CI [-10.36, -5.13], 18/2, cluster [-9.82, -5.95], W p=8.2e-05, n_seeds=10
+- ieee69_jpl_random_residual: ref 1194.1, learned 1169.6, -2.05% seed CI [-2.11, -1.99], day CI [-2.66, -1.45], 19/1, cluster [-3.28, -1.27], W p=5.72e-06, n_seeds=10
+- ieee33_caltech_random_residual: ref 386.3, learned 379.5, -1.76% seed CI [-1.85, -1.66], day CI [-3.77, -0.25], 12/8, cluster [-3.52, -0.27], W p=0.0759, n_seeds=10
+- ieee69_caltech_random_residual: ref 472.7, learned 445.4, -5.78% seed CI [-5.90, -5.66], day CI [-8.32, -3.46], 16/4, cluster [-8.57, -3.34], W p=8.2e-05, n_seeds=10
+- ieee33_jpl_chrono2019_residual: ref 970.7, learned 896.5, -7.64% seed CI [-7.80, -7.49], day CI [-10.65, -4.48], 17/3, cluster [-9.28, -5.52], W p=0.000261, n_seeds=10
+- ieee69_jpl_chrono2019_residual: ref 1680.4, learned 1656.6, -1.42% seed CI [-1.50, -1.33], day CI [-2.18, -0.52], 17/3, cluster [-2.05, -0.58], W p=0.0192, n_seeds=10
+- ieee33_caltech_chrono2019_residual: ref 320.6, learned 318.1, -0.77% seed CI [-1.04, -0.51], day CI [-1.94, +0.35], 8/12, cluster [-1.88, +0.39], W p=0.729, n_seeds=10
+- ieee69_caltech_chrono2019_residual: ref 413.4, learned 401.2, -2.95% seed CI [-2.99, -2.92], day CI [-4.28, -1.67], 15/5, cluster [-3.92, -1.94], W p=0.000261, n_seeds=10
+- h2h ieee33_jpl vs Lagrangian $\lambda{=}0.3$ + QP: -0.14% CI [-0.83, +0.82] better/worse 10/10 p=0.898 (baseline seeds=3)
+- h2h ieee33_jpl vs Lagrangian dual + QP: -1.34% CI [-2.11, -0.59] better/worse 15/5 p=0.00486 (baseline seeds=3)
+- h2h ieee33_jpl vs TD3 + QP: -22.10% CI [-26.89, -16.95] better/worse 20/0 p=1.91e-06 (baseline seeds=2)
+- h2h ieee69_jpl vs Lagrangian $\lambda{=}0.3$ + QP: -0.64% CI [-1.05, -0.40] better/worse 19/1 p=2.67e-05 (baseline seeds=3)
+- h2h ieee69_jpl vs Lagrangian dual + QP: -5.65% CI [-10.76, -2.83] better/worse 20/0 p=1.91e-06 (baseline seeds=3)
+- h2h ieee69_jpl vs TD3 + QP: -5.78% CI [-7.96, -4.23] better/worse 20/0 p=1.91e-06 (baseline seeds=2)
+- h2h ieee33_caltech vs Lagrangian $\lambda{=}0.3$ + QP: -0.69% CI [-1.68, +0.32] better/worse 14/6 p=0.189 (baseline seeds=3)
+- h2h ieee33_caltech vs Lagrangian dual + QP: -0.69% CI [-1.68, +0.32] better/worse 14/6 p=0.189 (baseline seeds=3)
+- h2h ieee33_caltech vs TD3 + QP: -34.28% CI [-41.63, -25.84] better/worse 19/1 p=3.81e-06 (baseline seeds=2)
+- h2h ieee69_caltech vs Lagrangian $\lambda{=}0.3$ + QP: -1.52% CI [-2.63, -0.38] better/worse 16/4 p=0.0215 (baseline seeds=3)
+- h2h ieee69_caltech vs Lagrangian dual + QP: -2.19% CI [-3.53, -1.19] better/worse 17/3 p=0.00102 (baseline seeds=3)
+- h2h ieee69_caltech vs TD3 + QP: -21.49% CI [-27.20, -16.39] better/worse 20/0 p=1.91e-06 (baseline seeds=2)
+- cert ieee33_jpl nominal: V=0.00% F=0.00% V&~F=0.00% CE=0
+- cert ieee33_jpl $Z\times1.3$: V=0.00% F=11.38% V&~F=0.00% CE=0
+- cert ieee33_jpl $Z\times1.45$: V=0.08% F=61.41% V&~F=0.00% CE=0
+- cert ieee33_jpl $Z\times1.6$, load $\times1.1$: V=8.31% F=99.84% V&~F=0.00% CE=0
+- cert ieee69_jpl nominal: V=0.00% F=0.00% V&~F=0.00% CE=0
+- cert ieee69_jpl $Z\times1.3$: V=0.00% F=13.28% V&~F=0.00% CE=0
+- cert ieee69_jpl $Z\times1.45$: V=0.10% F=73.28% V&~F=0.00% CE=0
+- cert ieee69_jpl $Z\times1.6$, load $\times1.1$: V=9.90% F=99.95% V&~F=0.00% CE=0

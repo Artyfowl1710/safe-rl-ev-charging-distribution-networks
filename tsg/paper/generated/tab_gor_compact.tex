@@ -1,0 +1,8 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}\caption{Radial gradient observability (mean / median) of the restoration pipelines on violating slots of real JPL days, for full-rate proposals; the last row is the share of slots where the final ray scaling changes the output. The diagnostic is local.}\label{tab:gor}
+\begin{tabular}{@{}lcc@{}}\toprule Pipeline & IEEE-33 & IEEE-69 \\\midrule
+Ray scaling & 4.7e-17 / 3.1e-17 & 2.7e-17 / 1.0e-17 \\
+One Cimmino step & 5.1e-01 / 5.7e-01 & 6.8e-01 / 7.9e-01 \\
+10 iterations, no final scaling & 7.1e-02 / 7.2e-02 & 1.6e-01 / 8.7e-02 \\
+10 iterations + final scaling & 5.3e-02 / 1.3e-16 & 2.5e-02 / 8.6e-17 \\
+Final scaling active & 96\% ($n{=}45$) & 99\% ($n{=}69$) \\
+\bottomrule\end{tabular}\end{table}

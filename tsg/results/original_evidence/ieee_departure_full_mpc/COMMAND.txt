@@ -1,0 +1,5 @@
+Started: 2026-11-09T12:30:37.9038196+05:30
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_NUM_THREADS=1 PYTHONUNBUFFERED=1
+python scripts/e2e_pathwise.py --feeder ieee69 --site caltech --margin residual --nseeds 10 --eval-only --load-policies policies/ieee69_caltech --mpc --mpc-horizons 0 --dep-noise 4 --dep-noise-seed 777 --out results/tsg_departure_full_mpc/ieee69_caltech_s4_full.json --threads 1 --device cpu
+Hard timeout: 2700 seconds
+Ended: 2026-11-09T12:59:02.0747702+05:30, exit code: 0

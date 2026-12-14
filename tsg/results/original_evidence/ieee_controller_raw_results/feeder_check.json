@@ -1,0 +1,80 @@
+{
+ "ieee33": {
+  "summary": "IEEE-33: 32 non-slack buses, 32 branches, S_base=1.0 MVA, V_base=12.66 kV, peak load=3715 kW",
+  "hub_buses_1indexed": [
+   18,
+   17,
+   16
+  ],
+  "max_depth": 17,
+  "n_branch": 32,
+  "base_case_vmin_at_load_scale": 0.9682266061932507,
+  "base_case_vmin_bus": 18,
+  "load_scale": 0.75,
+  "thermal_rating_range_pu": [
+   0.07301241332814579,
+   4.495467521230943
+  ],
+  "ldf_error": {
+   "v_abs_max_q50": 0.00022968649864196777,
+   "v_abs_max_q99": 0.0006828552577644587,
+   "v_abs_max_max": 0.0010979771614074707,
+   "s_rating_norm_q50": 0.006880043540149927,
+   "s_rating_norm_q99": 0.0183411855250597,
+   "s_rating_norm_max": 0.020443718880414963
+  },
+  "uncontrolled": {
+   "v_viol_steps_frac": 0.0,
+   "v_min": 0.963433289878015,
+   "served": 0.9438754898956253,
+   "cost": 818.8775075621477,
+   "qp_cut_mean": 0.0
+  },
+  "safe_uncontrolled": {
+   "v_viol_steps_frac": 0.0,
+   "v_min": 0.9727162958559648,
+   "served": 0.9159945036846594,
+   "cost": 748.7976375943576,
+   "qp_cut_mean": 0.13263580832117922
+  }
+ },
+ "ieee69": {
+  "summary": "IEEE-69: 68 non-slack buses, 68 branches, S_base=1.0 MVA, V_base=12.66 kV, peak load=3802 kW",
+  "hub_buses_1indexed": [
+   27,
+   26,
+   25
+  ],
+  "max_depth": 26,
+  "n_branch": 68,
+  "base_case_vmin_at_load_scale": 0.965726773754504,
+  "base_case_vmin_bus": 65,
+  "load_scale": 0.75,
+  "thermal_rating_range_pu": [
+   0.00455625,
+   4.789942555754296
+  ],
+  "ldf_error": {
+   "v_abs_max_q50": 0.00020396709442138672,
+   "v_abs_max_q99": 0.0008044678252190351,
+   "v_abs_max_max": 0.0010003447532653809,
+   "s_rating_norm_q50": 0.007949715480208397,
+   "s_rating_norm_q99": 0.020886056125164032,
+   "s_rating_norm_max": 0.02340671606361866
+  },
+  "uncontrolled": {
+   "v_viol_steps_frac": 0.0,
+   "v_min": 0.9756124598102841,
+   "served": 0.9438754898956253,
+   "cost": 818.8775075621477,
+   "qp_cut_mean": 0.0
+  },
+  "safe_uncontrolled": {
+   "v_viol_steps_frac": 0.0,
+   "v_min": 0.9757372062155449,
+   "served": 0.7610463252494063,
+   "cost": 1093.3595557351828,
+   "qp_cut_mean": 0.3090730105768199
+  }
+ }
+}

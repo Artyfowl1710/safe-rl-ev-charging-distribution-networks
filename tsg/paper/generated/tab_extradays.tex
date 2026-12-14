@@ -1,0 +1,7 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Evaluation-only check on 40 additional held-out days per case, disjoint from the training, test, calibration and world-model days of the saved policies (random split, ten seeds averaged per day). Deployment uses a static conformal margin without ACI. Interval: day-level bootstrap.}\label{tab:extradays}
+\begin{tabular}{@{}lccc@{}}\toprule Case & Cost change & 95\% interval & Days better / worse\\\midrule
+IEEE-33/JPL & $-$7.17\% & [$-$8.61, $-$5.61] & 35 / 5\\
+IEEE-69/JPL & $-$2.07\% & [$-$2.83, $-$1.52] & 38 / 2\\
+IEEE-33/Caltech & $-$1.29\% & [$-$2.88, $+$0.03] & 21 / 18\\
+IEEE-69/Caltech & $-$4.71\% & [$-$5.81, $-$3.68] & 33 / 7\\
+\bottomrule\end{tabular}\end{table}

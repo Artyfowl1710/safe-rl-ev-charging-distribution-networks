@@ -1,0 +1,86 @@
+[
+ {
+  "feeder": "ieee33",
+  "site": "jpl",
+  "results": {
+   "full_rate": {
+    "steps": 768,
+    "min(v_LDF - v_AC)": -0.0002681275548845896,
+    "max(v_LDF - v_AC)": 0.0016684325718596682,
+    "steps_with_any_negative_error_below_-1e-7": 768,
+    "largest_negative_error": 0.0002681275548845896,
+    "max_v_AC": 1.0293895131609865,
+    "min_v_AC": 0.9681937304950043,
+    "upper_limit": 1.05,
+    "lower_limit": 0.95,
+    "one_sided_equals_two_sided": false
+   },
+   "random": {
+    "steps": 768,
+    "min(v_LDF - v_AC)": -0.00026822368362711124,
+    "max(v_LDF - v_AC)": 0.0008576242293406589,
+    "steps_with_any_negative_error_below_-1e-7": 768,
+    "largest_negative_error": 0.00026822368362711124,
+    "max_v_AC": 1.0293859683648852,
+    "min_v_AC": 0.9760344894562673,
+    "upper_limit": 1.05,
+    "lower_limit": 0.95,
+    "one_sided_equals_two_sided": false
+   },
+   "idle": {
+    "steps": 768,
+    "min(v_LDF - v_AC)": -0.00026696233270184777,
+    "max(v_LDF - v_AC)": 0.0005716963231877648,
+    "steps_with_any_negative_error_below_-1e-7": 768,
+    "largest_negative_error": 0.00026696233270184777,
+    "max_v_AC": 1.029389710538641,
+    "min_v_AC": 0.9825353725861328,
+    "upper_limit": 1.05,
+    "lower_limit": 0.95,
+    "one_sided_equals_two_sided": false
+   }
+  }
+ },
+ {
+  "feeder": "ieee69",
+  "site": "jpl",
+  "results": {
+   "full_rate": {
+    "steps": 768,
+    "min(v_LDF - v_AC)": -0.00023904447410649787,
+    "max(v_LDF - v_AC)": 0.0008488991752244601,
+    "steps_with_any_negative_error_below_-1e-7": 768,
+    "largest_negative_error": 0.00023904447410649787,
+    "max_v_AC": 1.0299930829387811,
+    "min_v_AC": 0.9816905161842726,
+    "upper_limit": 1.05,
+    "lower_limit": 0.95,
+    "one_sided_equals_two_sided": false
+   },
+   "random": {
+    "steps": 768,
+    "min(v_LDF - v_AC)": -0.00023892060494423717,
+    "max(v_LDF - v_AC)": 0.0008677656497786401,
+    "steps_with_any_negative_error_below_-1e-7": 768,
+    "largest_negative_error": 0.00023892060494423717,
+    "max_v_AC": 1.0299930525383791,
+    "min_v_AC": 0.9813592021618058,
+    "upper_limit": 1.05,
+    "lower_limit": 0.95,
+    "one_sided_equals_two_sided": false
+   },
+   "idle": {
+    "steps": 768,
+    "min(v_LDF - v_AC)": -0.00023897271098860529,
+    "max(v_LDF - v_AC)": 0.0008366507801105261,
+    "steps_with_any_negative_error_below_-1e-7": 768,
+    "largest_negative_error": 0.00023897271098860529,
+    "max_v_AC": 1.0299930840024372,
+    "min_v_AC": 0.9819290834155987,
+    "upper_limit": 1.05,
+    "lower_limit": 0.95,
+    "one_sided_equals_two_sided": false
+   }
+  }
+ }
+]

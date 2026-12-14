@@ -1,0 +1,7 @@
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}\caption{Side-by-side comparison, random split (20 test days; learned methods are ten-seed means). Every method is deployed behind the same QP and exact-AC evaluator and records zero violations. Each cell is cost (USD/episode) / energy served (\% of requested); the lowest cost per row is in bold. Lagrangian: fixed $\lambda=0.3$, the best of a post-hoc grid. The last column is the QP's mean cut fraction (reference $\to$ proposed).}\label{tab:side}
+\begin{tabular}{@{}lcccccc@{\hspace{8pt}}c@{}}\toprule Case & Reference & POCS & TD3 & Lagrangian & MPC-16 & Proposed & QP cut \\\midrule
+IEEE-33/JPL & 756 / 92.0 & 778 / 91.1 & 993 / 77.0 & 697 / 92.8 & 730 / 93.0 & \textbf{697} / 92.6 & 0.163$\to$0.053 \\
+IEEE-69/JPL & 1194 / 69.8 & 1232 / 67.8 & 1280 / 63.1 & 1176 / 71.2 & 1200 / 70.5 & \textbf{1170} / 71.5 & 0.414$\to$0.354 \\
+IEEE-33/Caltech & 386 / 80.8 & 386 / 80.9 & 564 / 63.2 & 382 / 81.2 & 402 / 81.5 & \textbf{380} / 81.2 & 0.002$\to$0.002 \\
+IEEE-69/Caltech & 473 / 72.0 & 483 / 70.9 & 533 / 64.9 & 453 / 73.3 & 457 / 73.4 & \textbf{445} / 73.9 & 0.237$\to$0.175 \\
+\bottomrule\end{tabular}\end{table*}

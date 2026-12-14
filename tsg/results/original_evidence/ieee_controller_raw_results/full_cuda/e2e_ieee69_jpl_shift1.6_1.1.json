@@ -1,0 +1,575 @@
+{
+ "config": {
+  "feeder": "ieee69",
+  "site": "jpl",
+  "chrono": "",
+  "train": 30,
+  "test": 20,
+  "ndays": 50,
+  "iters": 150,
+  "nseeds": 3,
+  "lr": 0.003,
+  "stress": 2.0,
+  "demand": 1.5,
+  "beta_res": 1.0,
+  "pgd_steps": 10,
+  "margin": "residual",
+  "alpha_cal": 0.01,
+  "ncal": 8,
+  "nwm": 16,
+  "wm_steps": 1500,
+  "wm_seed": 0,
+  "cert": true,
+  "alphas": [
+   0.05
+  ],
+  "cert_seeds": 1,
+  "aci_gamma": 0.05,
+  "aci_window": 500,
+  "oracle": false,
+  "save_policies": "",
+  "load_policies": "policies/ieee69_jpl",
+  "eval_only": true,
+  "restore": "pgd",
+  "mismatch": 1.6,
+  "load_shift": 1.1,
+  "baselines": false,
+  "baseline_seeds": 3,
+  "lag_lambdas": [
+   0.3,
+   3.0,
+   30.0
+  ],
+  "lag_dual": false,
+  "td3": false,
+  "td3_episodes": 60,
+  "td3_seeds": 2,
+  "legacy_init": false,
+  "ste": "inward",
+  "source_margins": "",
+  "caps": null,
+  "diagnose_init": -1,
+  "fdi": false,
+  "fdi_search": 12,
+  "fdi_bus_frac": 1.0,
+  "fdi_quick": false,
+  "fdi_target": "qp",
+  "fdi_scope": "feeder",
+  "robust_alpha": 0.15,
+  "device": "cuda",
+  "threads": 2,
+  "smoke": false,
+  "out": "docs/study_new/full_cuda/e2e_ieee69_jpl_shift1.6_1.1.json"
+ },
+ "transfer_protocol": "target-feeder reference tuning, world-model training and conformal recalibration are performed on the TARGET feeder; only the policy weights come from the source feeder. This is cross-feeder policy transfer WITH target-feeder recalibration, not untouched zero-shot deployment.",
+ "code_version": "v3-review-fixes",
+ "metric_definitions": {
+  "V": "exact-AC solve violates a voltage or rating limit at the step",
+  "F": "the executed action breaks the TIGHTENED rows according to the model the rows were built from",
+  "F0": "even zero charging breaks the tightened rows (margin has consumed all base-load headroom)",
+  "V_and_not_F": "violation not explained by model-side infeasibility: the quantity bounded by Theorem 1",
+  "bound": "alpha + 2*(max(alpha/2,1-alpha/2)+gamma)/(gamma*T): applies to V_and_not_F only; V itself is bounded by bound + freq(F)"
+ },
+ "feeder": "IEEE-69: 68 non-slack buses, 68 branches, S_base=1.0 MVA, V_base=12.66 kV, peak load=3802 kW",
+ "hub_buses_1indexed": [
+  27,
+  26,
+  25
+ ],
+ "ref_kind": "safe_uncontrolled",
+ "margins": {
+  "mode": "residual",
+  "tau_v": 0.0011758363107219338,
+  "tau_s": 0.0038258214481174946,
+  "cover_v_check": 0.9869791865348816,
+  "cover_s_check": 0.9986979365348816
+ },
+ "train_days": [
+  "2018-09-26",
+  "2018-11-26",
+  "2018-12-14",
+  "2019-01-03",
+  "2019-02-13",
+  "2019-03-05",
+  "2019-03-26",
+  "2019-04-15",
+  "2019-05-03",
+  "2019-05-24",
+  "2019-07-24",
+  "2019-09-02",
+  "2019-11-21",
+  "2020-01-01",
+  "2020-01-22",
+  "2020-02-11",
+  "2020-03-02",
+  "2020-04-10",
+  "2020-05-21",
+  "2020-06-11",
+  "2020-07-01",
+  "2020-07-22",
+  "2020-11-25",
+  "2020-12-16",
+  "2021-01-07",
+  "2021-02-17",
+  "2021-04-19",
+  "2021-05-28",
+  "2021-06-17",
+  "2021-07-08"
+ ],
+ "test_days": [
+  "2018-09-05",
+  "2018-10-16",
+  "2018-11-05",
+  "2019-01-24",
+  "2019-06-13",
+  "2019-07-03",
+  "2019-08-13",
+  "2019-09-23",
+  "2019-10-11",
+  "2019-10-31",
+  "2019-12-11",
+  "2020-03-23",
+  "2020-04-30",
+  "2021-01-27",
+  "2021-03-10",
+  "2021-03-30",
+  "2021-05-10",
+  "2021-08-03",
+  "2021-08-23",
+  "2021-09-13"
+ ],
+ "reference": {
+  "viol_step_rate": 0.10026041666666667,
+  "viol_mag_mean": 0.4958805569019509,
+  "v_min_min": 0.9263311590021303,
+  "mean": 1208.4548880304842,
+  "viol": 0.4958805569019509,
+  "served": 0.6904003079766119,
+  "per_day": [
+   180.1690220793854,
+   795.2608949704941,
+   1592.0469389622767,
+   1259.5794820120204,
+   1772.0574523029156,
+   415.5404164179166,
+   1918.591732015616,
+   2227.3066978666848,
+   349.04124782126166,
+   2546.301513358173,
+   3180.8685959460563,
+   116.50646831487927,
+   233.22317849918772,
+   350.1948332568838,
+   649.6811179277774,
+   669.818478279837,
+   911.7202707139675,
+   1107.4837117005122,
+   1731.2161462550066,
+   2162.48956190884
+  ],
+  "qp_cut_mean": 0.41847069702887174
+ },
+ "start_policy_qp": {
+  "viol_step_rate": 0.10026041666666667,
+  "viol_mag_mean": 0.4958805570271923,
+  "v_min_min": 0.9263311590021303,
+  "mean": 1208.4549029566283,
+  "viol": 0.4958805570271923,
+  "served": 0.6904002976384309,
+  "per_day": [
+   180.16904170618815,
+   795.2608981911134,
+   1592.0469406302673,
+   1259.5797587620893,
+   1772.0574545003453,
+   415.5404204761664,
+   1918.5917323361264,
+   2227.306698552821,
+   349.04128050337823,
+   2546.3015142900813,
+   3180.8685975998774,
+   116.50647990855313,
+   233.2231823300168,
+   350.19483473966835,
+   649.6811204875385,
+   669.8184629864065,
+   911.7202709142086,
+   1107.4836602647033,
+   1731.216147089278,
+   2162.4895628637346
+  ],
+  "qp_cut_mean": 0.4131371437851696
+ },
+ "pathwise": {
+  "seed0": {
+   "twin_test_cost": 1181.7192802515192,
+   "train_start": NaN,
+   "train_end": NaN,
+   "train_curve_every10": [
+    NaN
+   ],
+   "grad_norm_every10": [],
+   "grad_norm_dead": false,
+   "train_wall_s": 0.0,
+   "qp": {
+    "viol_step_rate": 0.10026041666666667,
+    "viol_mag_mean": 0.4965661708398209,
+    "v_min_min": 0.9263311590033831,
+    "mean": 1185.0896537977603,
+    "viol": 0.4965661708398209,
+    "served": 0.707417103664486,
+    "per_day": [
+     182.95910262274933,
+     739.670371803731,
+     1583.570977695575,
+     1209.6320623706417,
+     1728.238433450905,
+     380.51871606300074,
+     1888.9728898020044,
+     2209.4775948815063,
+     325.3733524968849,
+     2543.997583497097,
+     3170.7897195378446,
+     96.09657696523004,
+     219.92983985897416,
+     308.826475999594,
+     627.7205134713677,
+     648.3404919575473,
+     896.7710048278175,
+     1092.153951276731,
+     1726.2113579528054,
+     2122.5420594232028
+    ],
+    "qp_cut_mean": 0.36202484458536005,
+    "vs_ref": {
+     "n_days": 20,
+     "diff_mean": -23.365234232724124,
+     "rel": -0.019334800549157708,
+     "ci95": [
+      -30.27992721952708,
+      -16.579790603621923
+     ],
+     "days_better": 19,
+     "days_worse": 1,
+     "days_tied": 0,
+     "tol": 0.001,
+     "wilcoxon_p": 5.7220458984375e-06,
+     "sign_test_p": 4.00543212890625e-05
+    }
+   },
+   "eval_wall_s": 44.7
+  },
+  "seed1": {
+   "twin_test_cost": 1180.6096582333969,
+   "train_start": NaN,
+   "train_end": NaN,
+   "train_curve_every10": [
+    NaN
+   ],
+   "grad_norm_every10": [],
+   "grad_norm_dead": false,
+   "train_wall_s": 0.0,
+   "qp": {
+    "viol_step_rate": 0.10026041666666667,
+    "viol_mag_mean": 0.4966398871589825,
+    "v_min_min": 0.9263311590008776,
+    "mean": 1184.8342693880502,
+    "viol": 0.4966398871589825,
+    "served": 0.7074958385999744,
+    "per_day": [
+     184.44898194201653,
+     737.9910031600778,
+     1584.82415097536,
+     1208.4410470411249,
+     1726.7875826274044,
+     379.54939775039304,
+     1888.804857535504,
+     2208.91126214191,
+     325.44554195120827,
+     2544.1434151653402,
+     3171.129924969768,
+     98.46919276535914,
+     217.1318159242036,
+     305.77952311763727,
+     629.9910047836433,
+     649.247158450093,
+     898.7840255837158,
+     1091.7075047521682,
+     1724.91220063861,
+     2120.185796485466
+    ],
+    "qp_cut_mean": 0.35408819144680914,
+    "vs_ref": {
+     "n_days": 20,
+     "diff_mean": -23.62061864243442,
+     "rel": -0.01954613190479194,
+     "ci95": [
+      -30.924276380893883,
+      -16.462744087485625
+     ],
+     "days_better": 19,
+     "days_worse": 1,
+     "days_tied": 0,
+     "tol": 0.001,
+     "wilcoxon_p": 5.7220458984375e-06,
+     "sign_test_p": 4.00543212890625e-05
+    }
+   },
+   "eval_wall_s": 43.9
+  },
+  "seed2": {
+   "twin_test_cost": 1179.2226579121136,
+   "train_start": NaN,
+   "train_end": NaN,
+   "train_curve_every10": [
+    NaN
+   ],
+   "grad_norm_every10": [],
+   "grad_norm_dead": false,
+   "train_wall_s": 0.0,
+   "qp": {
+    "viol_step_rate": 0.10026041666666667,
+    "viol_mag_mean": 0.49659721451712446,
+    "v_min_min": 0.9263311589708135,
+    "mean": 1183.6845186928003,
+    "viol": 0.49659721451712446,
+    "served": 0.7089661562932397,
+    "per_day": [
+     182.80716586645755,
+     737.3424451159952,
+     1583.8341594083884,
+     1207.764307383084,
+     1726.9533771858391,
+     377.8728332214565,
+     1888.7282009207133,
+     2208.1649396895605,
+     324.77522144114323,
+     2542.9279670128617,
+     3170.9494657864366,
+     94.4409053634869,
+     210.66942963330794,
+     304.30235608156096,
+     629.2689553491384,
+     649.3536262026943,
+     897.897700771569,
+     1090.507639958836,
+     1724.0407391383394,
+     2121.0889383251397
+    ],
+    "qp_cut_mean": 0.35813521116030655,
+    "vs_ref": {
+     "n_days": 20,
+     "diff_mean": -24.770369337684166,
+     "rel": -0.020497554011349502,
+     "ci95": [
+      -31.88845703494616,
+      -17.677881082130487
+     ],
+     "days_better": 19,
+     "days_worse": 1,
+     "days_tied": 0,
+     "tol": 0.001,
+     "wilcoxon_p": 3.814697265625e-06,
+     "sign_test_p": 4.00543212890625e-05
+    }
+   },
+   "eval_wall_s": 44.3
+  }
+ },
+ "pathwise_summary": {
+  "n_seeds": 3,
+  "rel_mean": -0.019792828821766386,
+  "rel_sd": 0.0006193895624671702,
+  "rel_min": -0.020497554011349502,
+  "rel_max": -0.019334800549157708,
+  "seed_avg_vs_ref": {
+   "n_days": 20,
+   "diff_mean": -23.918740737614243,
+   "rel": -0.01979282882176639,
+   "ci95": [
+    -31.022998044967483,
+    -16.887589784404824
+   ],
+   "days_better": 19,
+   "days_worse": 1,
+   "days_tied": 0,
+   "tol": 0.001,
+   "wilcoxon_p": 5.7220458984375e-06,
+   "sign_test_p": 4.00543212890625e-05
+  },
+  "seed_level": {
+   "n_seeds": 3,
+   "mean": -0.01979282882176612,
+   "sd": 0.0006193895624671682,
+   "min": -0.02049755401134925,
+   "max": -0.019334800549157507,
+   "n_no_change": 0,
+   "n_improved": 3,
+   "n_worse": 0,
+   "ci95_t": [
+    -0.02133147779213628,
+    -0.018254179851395956
+   ],
+   "ci95_boot": [
+    -0.02049755401134925,
+    -0.019334800549157507
+   ],
+   "learned_only_mean": -0.01979282882176612
+  },
+  "day_level_seed_avg": {
+   "n_days": 20,
+   "diff_mean": -23.918740737614243,
+   "rel": -0.01979282882176639,
+   "ci95": [
+    -31.022998044967483,
+    -16.887589784404824
+   ],
+   "days_better": 19,
+   "days_worse": 1,
+   "days_tied": 0,
+   "tol": 0.001,
+   "wilcoxon_p": 5.7220458984375e-06,
+   "sign_test_p": 4.00543212890625e-05
+  },
+  "cluster_bootstrap": {
+   "mean": -0.01979282882176614,
+   "ci95": [
+    -0.031858392016730165,
+    -0.012481140466249823
+   ],
+   "n_boot": 4000
+  },
+  "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+ },
+ "certificate": {
+  "0.05": {
+   "reference": {
+    "cost_mean": 1429.8380582928942,
+    "empirical_violation_step_rate": 0.09895833333333333,
+    "infeasible_step_rate": 0.9994791666666667,
+    "violation_not_infeasible_rate": 0.0,
+    "aci": {
+     "T": 3840,
+     "miss_v": 0.024739583333333332,
+     "miss_s": 0.024739583333333332,
+     "miss_any": 0.03046875,
+     "bound_joint": 0.06067708333333333,
+     "finite_T_term_each": 0.005338541666666666
+    },
+    "audit": {
+     "n_steps": 3840,
+     "V_rate": 0.09895833333333333,
+     "V_any_rate": 0.09895833333333333,
+     "F_rate": 0.9994791666666667,
+     "F0_idle_infeasible_rate": 0.9994791666666667,
+     "V_and_not_F_rate": 0.0,
+     "V_and_F_rate": 0.09895833333333333,
+     "miss_any_rate": 0.03046875,
+     "counterexamples": 0,
+     "tv_mean": 0.03513802454896437,
+     "tv_max": 0.06273526053292847,
+     "ts_mean": 0.019101737560273845,
+     "ts_max": 0.045016724684966564,
+     "definition": "V: exact-AC violation above 1e-6 (p.u.); F: executed action breaks the tightened rows in the model; F0: even zero charging does; miss: score exceeded the margin used."
+    },
+    "within_bound": true,
+    "raw_within_bound": false,
+    "served_note": "cost includes unmet penalty"
+   },
+   "random": {
+    "cost_mean": 1488.9023246142174,
+    "empirical_violation_step_rate": 0.09895833333333333,
+    "infeasible_step_rate": 0.9994791666666667,
+    "violation_not_infeasible_rate": 0.0,
+    "aci": {
+     "T": 3840,
+     "miss_v": 0.024739583333333332,
+     "miss_s": 0.024739583333333332,
+     "miss_any": 0.03046875,
+     "bound_joint": 0.06067708333333333,
+     "finite_T_term_each": 0.005338541666666666
+    },
+    "audit": {
+     "n_steps": 3840,
+     "V_rate": 0.09895833333333333,
+     "V_any_rate": 0.09895833333333333,
+     "F_rate": 0.9994791666666667,
+     "F0_idle_infeasible_rate": 0.9994791666666667,
+     "V_and_not_F_rate": 0.0,
+     "V_and_F_rate": 0.09895833333333333,
+     "miss_any_rate": 0.03046875,
+     "counterexamples": 0,
+     "tv_mean": 0.03511447114389697,
+     "tv_max": 0.06273526053292847,
+     "ts_mean": 0.018987680306110637,
+     "ts_max": 0.045016724684966564,
+     "definition": "V: exact-AC violation above 1e-6 (p.u.); F: executed action breaks the tightened rows in the model; F0: even zero charging does; miss: score exceeded the margin used."
+    },
+    "within_bound": true,
+    "raw_within_bound": false,
+    "served_note": "cost includes unmet penalty"
+   },
+   "seed0": {
+    "cost_mean": 1418.6330959961397,
+    "empirical_violation_step_rate": 0.09895833333333333,
+    "infeasible_step_rate": 0.9994791666666667,
+    "violation_not_infeasible_rate": 0.0,
+    "aci": {
+     "T": 3840,
+     "miss_v": 0.024739583333333332,
+     "miss_s": 0.024739583333333332,
+     "miss_any": 0.03046875,
+     "bound_joint": 0.06067708333333333,
+     "finite_T_term_each": 0.005338541666666666
+    },
+    "audit": {
+     "n_steps": 3840,
+     "V_rate": 0.09895833333333333,
+     "V_any_rate": 0.09895833333333333,
+     "F_rate": 0.9994791666666667,
+     "F0_idle_infeasible_rate": 0.9994791666666667,
+     "V_and_not_F_rate": 0.0,
+     "V_and_F_rate": 0.09895833333333333,
+     "miss_any_rate": 0.03046875,
+     "counterexamples": 0,
+     "tv_mean": 0.03514315819302118,
+     "tv_max": 0.06274125079972839,
+     "ts_mean": 0.01891412089828557,
+     "ts_max": 0.045016724684966564,
+     "definition": "V: exact-AC violation above 1e-6 (p.u.); F: executed action breaks the tightened rows in the model; F0: even zero charging does; miss: score exceeded the margin used."
+    },
+    "within_bound": true,
+    "raw_within_bound": false,
+    "served_note": "cost includes unmet penalty"
+   }
+  }
+ },
+ "certificate_controls": {
+  "random_no_margin": {
+   "cost_mean": 1282.8275066001843,
+   "empirical_violation_step_rate": 0.1
+  },
+  "random_static_margin": {
+   "cost_mean": 1286.034628496508,
+   "empirical_violation_step_rate": 0.1
+  },
+  "seed0_no_margin": {
+   "cost_mean": 1181.3200020187996,
+   "empirical_violation_step_rate": 0.10026041666666667
+  },
+  "seed0_static_margin": {
+   "cost_mean": 1185.0896537977603,
+   "empirical_violation_step_rate": 0.10026041666666667
+  }
+ },
+ "wall_s": {
+  "reference_tuning": 342.5,
+  "collect_transitions": 19.4,
+  "train_world_model": 6.9,
+  "extract_days": 66.9,
+  "reference_eval": 47.3,
+  "certificate_alpha_0.05": 173.1
+ },
+ "total_wall_s": 992.3,
+ "tag": "ieee69_jpl_random_residual"
+}

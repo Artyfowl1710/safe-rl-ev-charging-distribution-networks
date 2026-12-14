@@ -1,0 +1,135 @@
+{
+ "world": "ieee33_jpl",
+ "attack": "demand under-report 0.15",
+ "shift": "1.45,1.0",
+ "per_policy": [
+  {
+   "policy_seed": 0,
+   "served_benign": 0.7169522094394837,
+   "served_attacked": 0.5198336447502869,
+   "mean_service_loss_pp": 19.71185646891966,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.018229166666666664,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 1,
+   "served_benign": 0.706340130872642,
+   "served_attacked": 0.5101422249591796,
+   "mean_service_loss_pp": 19.619790591346234,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.01927083333333333,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 2,
+   "served_benign": 0.7129264210690535,
+   "served_attacked": 0.5134484784714833,
+   "mean_service_loss_pp": 19.947794259757018,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.018229166666666664,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 3,
+   "served_benign": 0.7125142956333269,
+   "served_attacked": 0.5151784797358705,
+   "mean_service_loss_pp": 19.733581589745643,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.018229166666666664,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 4,
+   "served_benign": 0.7003237637376826,
+   "served_attacked": 0.50304033268227,
+   "mean_service_loss_pp": 19.728343105541256,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.02239583333333333,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 5,
+   "served_benign": 0.7161773081949632,
+   "served_attacked": 0.5184772708393479,
+   "mean_service_loss_pp": 19.77000373556153,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.018229166666666664,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 6,
+   "served_benign": 0.7190665300483868,
+   "served_attacked": 0.5241850365660137,
+   "mean_service_loss_pp": 19.488149348237307,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.015104166666666665,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 7,
+   "served_benign": 0.7108425711279601,
+   "served_attacked": 0.513439145813336,
+   "mean_service_loss_pp": 19.740342531462396,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.01927083333333333,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 8,
+   "served_benign": 0.7217446039769014,
+   "served_attacked": 0.5287853924556114,
+   "mean_service_loss_pp": 19.295921152129004,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.021354166666666667,
+   "duty_attacked": 0.9895833333333333
+  },
+  {
+   "policy_seed": 9,
+   "served_benign": 0.7018261164180856,
+   "served_attacked": 0.5057978298691157,
+   "mean_service_loss_pp": 19.60282865489699,
+   "episodes_with_loss": 20,
+   "n_episodes": 20,
+   "viol_benign": 0.0,
+   "viol_attacked": 0.0,
+   "duty_benign": 0.01927083333333333,
+   "duty_attacked": 0.9895833333333333
+  }
+ ],
+ "pooled_mean_loss_pp": 19.663861143759704,
+ "pooled_episode_bootstrap_95_pp": [
+  18.20790779156994,
+  21.15004903856993
+ ],
+ "episodes_with_loss": 200,
+ "n_episodes": 200,
+ "note": "Evaluation only. Pooled interval resamples episodes across policies (does not capture feeder-level uncertainty)."
+}

@@ -1,0 +1,68 @@
+{
+ "ieee33": {
+  "S_base_kW": 1000.0,
+  "load_scale": 0.75,
+  "vmin_no_EV_exact_AC": {
+   "code level (load_scale=0.75)": 0.9782200341713846,
+   "100% of the published feeder load": 0.9598510015514033
+  },
+  "v_limits": [
+   0.95,
+   1.05
+  ],
+  "v_sub": 1.03,
+  "conn_factor": 0.55,
+  "demand_charge_usd_per_kW_day": 1.5,
+  "c_unmet_usd_per_kWh": 2.0,
+  "eta_ch": 0.95,
+  "eta_curv": 0.22,
+  "soc_max": 1.0,
+  "dt_h": 0.25,
+  "horizon": 192,
+  "price_usd_per_kWh_min_max_mean": [
+   0.26,
+   0.59,
+   0.32874999999999993
+  ],
+  "hubs_1indexed": [
+   18,
+   17,
+   16
+  ],
+  "real_total_capacity_kW": 130.0,
+  "ev_load_scale": 2.0
+ },
+ "ieee69": {
+  "S_base_kW": 1000.0,
+  "load_scale": 0.75,
+  "vmin_no_EV_exact_AC": {
+   "code level (load_scale=0.75)": 0.9765405326705063,
+   "100% of the published feeder load": 0.9573883701528353
+  },
+  "v_limits": [
+   0.95,
+   1.05
+  ],
+  "v_sub": 1.03,
+  "conn_factor": 0.55,
+  "demand_charge_usd_per_kW_day": 1.5,
+  "c_unmet_usd_per_kWh": 2.0,
+  "eta_ch": 0.95,
+  "eta_curv": 0.22,
+  "soc_max": 1.0,
+  "dt_h": 0.25,
+  "horizon": 192,
+  "price_usd_per_kWh_min_max_mean": [
+   0.26,
+   0.59,
+   0.32874999999999993
+  ],
+  "hubs_1indexed": [
+   27,
+   26,
+   25
+  ],
+  "real_total_capacity_kW": 130.0,
+  "ev_load_scale": 2.0
+ }
+}

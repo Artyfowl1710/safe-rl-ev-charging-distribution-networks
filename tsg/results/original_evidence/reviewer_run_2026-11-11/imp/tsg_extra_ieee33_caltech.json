@@ -1,0 +1,88 @@
+{
+ "world": "ieee33_caltech",
+ "extra_days": [
+  "2018-04-27",
+  "2018-05-23",
+  "2018-06-20",
+  "2018-07-17",
+  "2018-08-15",
+  "2018-09-11",
+  "2018-10-08",
+  "2018-11-05",
+  "2018-12-03",
+  "2018-12-31",
+  "2019-01-25",
+  "2019-02-22",
+  "2019-03-22",
+  "2019-04-18",
+  "2019-05-16",
+  "2019-06-12",
+  "2019-07-11",
+  "2019-08-07",
+  "2019-09-03",
+  "2019-10-01",
+  "2019-10-29",
+  "2019-11-26",
+  "2019-12-23",
+  "2020-01-20",
+  "2020-02-18",
+  "2020-03-16",
+  "2020-05-13",
+  "2020-06-26",
+  "2020-07-27",
+  "2020-12-08",
+  "2021-01-05",
+  "2021-02-02",
+  "2021-03-02",
+  "2021-03-30",
+  "2021-04-26",
+  "2021-05-21",
+  "2021-06-21",
+  "2021-07-16",
+  "2021-08-13",
+  "2021-09-09"
+ ],
+ "n_excluded_days": 74,
+ "original_test_days": {
+  "n_days": 20,
+  "ref_cost_mean": 386.3202223714392,
+  "learned_cost_mean": 379.53482699341487,
+  "rel_change_pct": -1.7564173411300956,
+  "day_bootstrap_95_pct": [
+   -3.5107716331919216,
+   -0.2896644322583109
+  ],
+  "seed_rel_change_pct_min_max": [
+   -1.9842962651324194,
+   -1.5219731442671458
+  ],
+  "days_better": 12,
+  "days_worse": 8,
+  "served_ref": 0.8083691957599421,
+  "served_learned": 0.8115839100867959,
+  "viol_rate_ref": 0.0,
+  "viol_rate_learned": 0.0
+ },
+ "extra_held_out_days": {
+  "n_days": 40,
+  "ref_cost_mean": 380.87058571237276,
+  "learned_cost_mean": 375.97540568946226,
+  "rel_change_pct": -1.2852607175622783,
+  "day_bootstrap_95_pct": [
+   -2.8772537590452223,
+   0.029458587506610713
+  ],
+  "seed_rel_change_pct_min_max": [
+   -1.4833404377056987,
+   -0.8779800203718321
+  ],
+  "days_better": 21,
+  "days_worse": 18,
+  "served_ref": 0.8193914367029329,
+  "served_learned": 0.8217583277495948,
+  "viol_rate_ref": 0.0,
+  "viol_rate_learned": 0.0
+ },
+ "notes": "QP + static conformal margin deployment, no ACI; sanity check: original-days reference cost should match the archived JSON 'reference.mean'. Extra days are disjoint from train/test/calibration/world-model days. Evaluation only.",
+ "elapsed_s": 921
+}

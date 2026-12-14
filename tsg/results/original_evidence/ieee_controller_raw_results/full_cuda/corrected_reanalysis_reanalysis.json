@@ -1,0 +1,1727 @@
+{
+ "runs": {
+  "ieee33_caltech_chrono2019_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.007714098233813393,
+    "sd": 0.0037026040293173354,
+    "min": -0.01170395669629501,
+    "max": -0.0020184011560695158,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.010362781596325803,
+     -0.0050654148713009835
+    ],
+    "ci95_boot": [
+     -0.00978197604002258,
+     -0.005473164097093539
+    ],
+    "learned_only_mean": -0.007714098233813393
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -2.473105131355034,
+    "rel": -0.007714098233813397,
+    "ci95": [
+     -6.2282582662882575,
+     1.1252879475397772
+    ],
+    "days_better": 8,
+    "days_worse": 12,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 0.7285060882568359,
+    "sign_test_p": 0.5034446716308594
+   },
+   "cluster_bootstrap": {
+    "mean": -0.007714098233813305,
+    "ci95": [
+     -0.018783773040563334,
+     0.003872562918358699
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_caltech_random_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.01756417341130088,
+    "sd": 0.0013602685309434125,
+    "min": -0.019842962651324195,
+    "max": -0.015219731442671459,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.018537250898909865,
+     -0.016591095923691897
+    ],
+    "ci95_boot": [
+     -0.018364405194387923,
+     -0.016789367947597698
+    ],
+    "learned_only_mean": -0.01756417341130088
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -6.785395378024266,
+    "rel": -0.017564173411300857,
+    "ci95": [
+     -14.577908247008098,
+     -0.9688421515483187
+    ],
+    "days_better": 12,
+    "days_worse": 8,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 0.0758514404296875,
+    "sign_test_p": 0.5034446716308594
+   },
+   "cluster_bootstrap": {
+    "mean": -0.017564173411300787,
+    "ci95": [
+     -0.03516044046103471,
+     -0.0027253539934445764
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_chrono2019_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.07642355808154819,
+    "sd": 0.002176401589628947,
+    "min": -0.07874039191216209,
+    "max": -0.07116370988796368,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.07798046198889326,
+     -0.07486665417420311
+    ],
+    "ci95_boot": [
+     -0.07754726067986736,
+     -0.0750699162445982
+    ],
+    "learned_only_mean": -0.07642355808154819
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -74.1857059978316,
+    "rel": -0.07642355808154824,
+    "ci95": [
+     -103.35016236576394,
+     -43.51540299223565
+    ],
+    "days_better": 17,
+    "days_worse": 3,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 0.0002613067626953125,
+    "sign_test_p": 0.0025768280029296875
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07642355808154822,
+    "ci95": [
+     -0.09277870027759645,
+     -0.05522913919752755
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_fdi": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.0794024373157743,
+    "sd": 0.0021819548451922264,
+    "min": -0.08105372696541883,
+    "max": -0.07692880619968913,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.0848227136319855,
+     -0.0739821609995631
+    ],
+    "ci95_boot": [
+     -0.08105372696541883,
+     -0.07692880619968913
+    ],
+    "learned_only_mean": -0.0794024373157743
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -60.01249409333659,
+    "rel": -0.07940243731577432,
+    "ci95": [
+     -79.80351501253232,
+     -39.314756864946396
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 6.29425048828125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07940243731577423,
+    "ci95": [
+     -0.10022838206682474,
+     -0.05983235616062581
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_random_fbase": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.07806190192084109,
+    "sd": 0.0015780350584349266,
+    "min": -0.08069515565637249,
+    "max": -0.07556931589143961,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.07919076019778422,
+     -0.07693304364389796
+    ],
+    "ci95_boot": [
+     -0.07898911776877862,
+     -0.0771297416622495
+    ],
+    "learned_only_mean": -0.07806190192084109
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -59.49343609461105,
+    "rel": -0.07806190192084116,
+    "ci95": [
+     -78.57697823165849,
+     -39.68462976164912
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 4.76837158203125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07806190192084106,
+    "ci95": [
+     -0.09744290189171306,
+     -0.0604885862351184
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_random_none": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.077732810558409,
+    "sd": 0.00492361290889287,
+    "min": -0.08410432117266782,
+    "max": -0.07001087156672478,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.08125495105519885,
+     -0.07421067006161915
+    ],
+    "ci95_boot": [
+     -0.0805692378072373,
+     -0.07482264895851175
+    ],
+    "learned_only_mean": -0.077732810558409
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -58.64839292237099,
+    "rel": -0.07773281055840905,
+    "ci95": [
+     -79.14914183376375,
+     -36.72414185518243
+    ],
+    "days_better": 16,
+    "days_worse": 4,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 0.000209808349609375,
+    "sign_test_p": 0.01181793212890625
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07773281055840897,
+    "ci95": [
+     -0.10031218800809596,
+     -0.05630732701136744
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_random_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.07801280573445772,
+    "sd": 0.004294344636913204,
+    "min": -0.08258046887171372,
+    "max": -0.06931897801954783,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.08108479482716757,
+     -0.07494081664174787
+    ],
+    "ci95_boot": [
+     -0.0802866994761811,
+     -0.07531876843031632
+    ],
+    "learned_only_mean": -0.07801280573445772
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -58.96220823455347,
+    "rel": -0.0780128057344578,
+    "ci95": [
+     -78.28436319232192,
+     -38.7902529846214
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 8.20159912109375e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07801280573445768,
+    "ci95": [
+     -0.09824566526407645,
+     -0.05953476165625745
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_random_residual_beta0.5": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.04986665356098981,
+    "sd": 0.001702164570426608,
+    "min": -0.05334951384050751,
+    "max": -0.04723227476316774,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.05108430874157316,
+     -0.048648998380406455
+    ],
+    "ci95_boot": [
+     -0.050906831054958954,
+     -0.04892170518053684
+    ],
+    "learned_only_mean": -0.04986665356098981
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -37.68929964179881,
+    "rel": -0.04986665356098985,
+    "ci95": [
+     -52.130623751217705,
+     -22.872547621391508
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 6.29425048828125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.04986665356098974,
+    "ci95": [
+     -0.0625454795201237,
+     -0.03644995047589921
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_random_residual_ray": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.07807796326296788,
+    "sd": 0.002980813956696133,
+    "min": -0.08214789620417208,
+    "max": -0.07318919393003379,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.0802103091123569,
+     -0.07594561741357887
+    ],
+    "ci95_boot": [
+     -0.07980284608559615,
+     -0.0762818483301123
+    ],
+    "learned_only_mean": -0.07807796326296788
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -59.01145440289595,
+    "rel": -0.07807796326296802,
+    "ci95": [
+     -79.24242087395629,
+     -37.65328157098393
+    ],
+    "days_better": 16,
+    "days_worse": 4,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 0.0001678466796875,
+    "sign_test_p": 0.01181793212890625
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07807796326296779,
+    "ci95": [
+     -0.09948338632504644,
+     -0.057861940162778555
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_random_residual_v1repro": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.04759092384477197,
+    "sd": 0.016773021071931155,
+    "min": -0.05538986369686306,
+    "max": 1.3425595107194811e-08,
+    "n_no_change": 1,
+    "n_improved": 9,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.05958962030286587,
+     -0.03559222738667807
+    ],
+    "ci95_boot": [
+     -0.05349839103752741,
+     -0.03672818271660581
+    ],
+    "learned_only_mean": -0.052878805763701645
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -35.96929933992626,
+    "rel": -0.0475909238447721,
+    "ci95": [
+     -49.001087886738766,
+     -22.570429948943374
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 4.76837158203125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.047590923844771926,
+    "ci95": [
+     -0.06300678264930872,
+     -0.032514992949707264
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_shift1.3_1.0": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.0794024373157743,
+    "sd": 0.0021819548451922264,
+    "min": -0.08105372696541883,
+    "max": -0.07692880619968913,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.0848227136319855,
+     -0.0739821609995631
+    ],
+    "ci95_boot": [
+     -0.08105372696541883,
+     -0.07692880619968913
+    ],
+    "learned_only_mean": -0.0794024373157743
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -60.01249409333659,
+    "rel": -0.07940243731577432,
+    "ci95": [
+     -79.80351501253232,
+     -39.314756864946396
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 6.29425048828125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07940243731577423,
+    "ci95": [
+     -0.10022838206682474,
+     -0.05983235616062581
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_shift1.45_1.0": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.0794024373157743,
+    "sd": 0.0021819548451922264,
+    "min": -0.08105372696541883,
+    "max": -0.07692880619968913,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.0848227136319855,
+     -0.0739821609995631
+    ],
+    "ci95_boot": [
+     -0.08105372696541883,
+     -0.07692880619968913
+    ],
+    "learned_only_mean": -0.0794024373157743
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -60.01249409333659,
+    "rel": -0.07940243731577432,
+    "ci95": [
+     -79.80351501253232,
+     -39.314756864946396
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 6.29425048828125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07940243731577423,
+    "ci95": [
+     -0.10022838206682474,
+     -0.05983235616062581
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee33_jpl_shift1.6_1.1": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.07715298719395063,
+    "sd": 0.0021319958981011306,
+    "min": -0.0786580397669801,
+    "max": -0.07471329788216742,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.08244915860565502,
+     -0.07185681578224623
+    ],
+    "ci95_boot": [
+     -0.0786580397669801,
+     -0.07471329788216742
+    ],
+    "learned_only_mean": -0.07715298719395063
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -60.00003805618451,
+    "rel": -0.07715298719395053,
+    "ci95": [
+     -79.12285084405475,
+     -40.15574280085934
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 1.9073486328125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.07715298719395058,
+    "ci95": [
+     -0.09578976151439453,
+     -0.059648400944805315
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_caltech_chrono2019_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.029522729766149204,
+    "sd": 0.0005123838792331784,
+    "min": -0.03010394266213343,
+    "max": -0.028651789040866266,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.029889267112675755,
+     -0.029156192419622654
+    ],
+    "ci95_boot": [
+     -0.029792987189760967,
+     -0.02919616785599082
+    ],
+    "learned_only_mean": -0.029522729766149204
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -12.203862875531787,
+    "rel": -0.02952272976614927,
+    "ci95": [
+     -17.70312793784539,
+     -6.904417462864285
+    ],
+    "days_better": 15,
+    "days_worse": 5,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 0.0002613067626953125,
+    "sign_test_p": 0.04138946533203125
+   },
+   "cluster_bootstrap": {
+    "mean": -0.029522729766149114,
+    "ci95": [
+     -0.0392366569070869,
+     -0.019382946676875054
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_caltech_random_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.057777055501267716,
+    "sd": 0.0016741677225018284,
+    "min": -0.060792086613894,
+    "max": -0.055784987165399195,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.05897468294334217,
+     -0.05657942805919326
+    ],
+    "ci95_boot": [
+     -0.058793439886568974,
+     -0.05684956226887405
+    ],
+    "learned_only_mean": -0.057777055501267716
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -27.309577919602287,
+    "rel": -0.057777055501267646,
+    "ci95": [
+     -39.32273801399694,
+     -16.376003318616725
+    ],
+    "days_better": 16,
+    "days_worse": 4,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 8.20159912109375e-05,
+    "sign_test_p": 0.01181793212890625
+   },
+   "cluster_bootstrap": {
+    "mean": -0.05777705550126777,
+    "ci95": [
+     -0.08569888590214247,
+     -0.0333959410691019
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_chrono2019_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.014157308203863486,
+    "sd": 0.0012202509029052724,
+    "min": -0.016475263625959323,
+    "max": -0.012317305604011739,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.01503022311429528,
+     -0.01328439329343169
+    ],
+    "ci95_boot": [
+     -0.014887155773745553,
+     -0.013477967875525994
+    ],
+    "learned_only_mean": -0.014157308203863486
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -23.78986590396221,
+    "rel": -0.014157308203863447,
+    "ci95": [
+     -36.59307298241755,
+     -8.698073800644977
+    ],
+    "days_better": 17,
+    "days_worse": 3,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 0.01923370361328125,
+    "sign_test_p": 0.0025768280029296875
+   },
+   "cluster_bootstrap": {
+    "mean": -0.014157308203863406,
+    "ci95": [
+     -0.02046047826617372,
+     -0.00578960277657967
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_fdi": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.020661234346262304,
+    "sd": 0.0006264339453781929,
+    "min": -0.021383275722532902,
+    "max": -0.020262641379289615,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.022217382533877533,
+     -0.019105086158647075
+    ],
+    "ci95_boot": [
+     -0.021383275722532902,
+     -0.020262641379289615
+    ],
+    "learned_only_mean": -0.020661234346262304
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -24.671943264529794,
+    "rel": -0.020661234346262197,
+    "ci95": [
+     -31.988149668612735,
+     -17.47660570381627
+    ],
+    "days_better": 19,
+    "days_worse": 1,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 5.7220458984375e-06,
+    "sign_test_p": 4.00543212890625e-05
+   },
+   "cluster_bootstrap": {
+    "mean": -0.020661234346262214,
+    "ci95": [
+     -0.03315278225381671,
+     -0.013151826186966371
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_random_fbase": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.01990948833723223,
+    "sd": 0.0008180009066538457,
+    "min": -0.020615103145739107,
+    "max": -0.018371737125668492,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.020494650934911783,
+     -0.01932432573955268
+    ],
+    "ci95_boot": [
+     -0.020344727400864234,
+     -0.019393201404415465
+    ],
+    "learned_only_mean": -0.01990948833723223
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -24.04573158377906,
+    "rel": -0.019909488337232183,
+    "ci95": [
+     -31.203264790649087,
+     -16.99325442233122
+    ],
+    "days_better": 19,
+    "days_worse": 1,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 5.7220458984375e-06,
+    "sign_test_p": 4.00543212890625e-05
+   },
+   "cluster_bootstrap": {
+    "mean": -0.019909488337232273,
+    "ci95": [
+     -0.032056259191789185,
+     -0.012196330174205898
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_random_none": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.015279438451556373,
+    "sd": 0.001201654196964012,
+    "min": -0.01736816087107816,
+    "max": -0.013206958118255601,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.016139050079964454,
+     -0.014419826823148294
+    ],
+    "ci95_boot": [
+     -0.015972454019491496,
+     -0.014582208694115103
+    ],
+    "learned_only_mean": -0.015279438451556373
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -18.19155020181455,
+    "rel": -0.015279438451556288,
+    "ci95": [
+     -25.05187066235127,
+     -11.521483068920126
+    ],
+    "days_better": 17,
+    "days_worse": 3,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 4.76837158203125e-05,
+    "sign_test_p": 0.0025768280029296875
+   },
+   "cluster_bootstrap": {
+    "mean": -0.015279438451556326,
+    "ci95": [
+     -0.025946402742730378,
+     -0.008471721640726262
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_random_residual": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.02053026090386233,
+    "sd": 0.0008457063345308983,
+    "min": -0.02187978469073364,
+    "max": -0.01963628259089235,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.021135242770707094,
+     -0.019925279037017567
+    ],
+    "ci95_boot": [
+     -0.021046640388464797,
+     -0.020066765678539482
+    ],
+    "learned_only_mean": -0.02053026090386233
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -24.515545573767504,
+    "rel": -0.020530260903862157,
+    "ci95": [
+     -31.771388536886818,
+     -17.360635272870283
+    ],
+    "days_better": 19,
+    "days_worse": 1,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 5.7220458984375e-06,
+    "sign_test_p": 4.00543212890625e-05
+   },
+   "cluster_bootstrap": {
+    "mean": -0.02053026090386234,
+    "ci95": [
+     -0.0327652377232429,
+     -0.012736057180040778
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_random_residual_ray": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.00900133820434322,
+    "sd": 0.0023822438295834757,
+    "min": -0.011944020993894239,
+    "max": -0.004430963745973446,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.01070549277958387,
+     -0.007297183629102571
+    ],
+    "ci95_boot": [
+     -0.010297123833197743,
+     -0.007521569690145283
+    ],
+    "learned_only_mean": -0.00900133820434322
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -10.748656240016548,
+    "rel": -0.009001338204343014,
+    "ci95": [
+     -13.916839079384264,
+     -7.5369373809336295
+    ],
+    "days_better": 19,
+    "days_worse": 1,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 1.33514404296875e-05,
+    "sign_test_p": 4.00543212890625e-05
+   },
+   "cluster_bootstrap": {
+    "mean": -0.009001338204343234,
+    "ci95": [
+     -0.014826981957436218,
+     -0.005432732541954643
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_random_residual_v1repro": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.015356176373117977,
+    "sd": 0.005408869404879555,
+    "min": -0.017554673872849952,
+    "max": 1.993417407440544e-09,
+    "n_no_change": 1,
+    "n_improved": 9,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.01922544845548761,
+     -0.011486904290748345
+    ],
+    "ci95_boot": [
+     -0.017231200295774372,
+     -0.011880652987296746
+    ],
+    "learned_only_mean": -0.017062418413844132
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -18.337080248364636,
+    "rel": -0.015356176373117892,
+    "ci95": [
+     -24.63538168740375,
+     -12.007552099293617
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 1.9073486328125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.015356176373118036,
+    "ci95": [
+     -0.02515301666671178,
+     -0.008812935125340527
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_shift1.3_1.0": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.020661234346262304,
+    "sd": 0.0006264339453781929,
+    "min": -0.021383275722532902,
+    "max": -0.020262641379289615,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.022217382533877533,
+     -0.019105086158647075
+    ],
+    "ci95_boot": [
+     -0.021383275722532902,
+     -0.020262641379289615
+    ],
+    "learned_only_mean": -0.020661234346262304
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -24.671943264529794,
+    "rel": -0.020661234346262197,
+    "ci95": [
+     -31.988149668612735,
+     -17.47660570381627
+    ],
+    "days_better": 19,
+    "days_worse": 1,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 5.7220458984375e-06,
+    "sign_test_p": 4.00543212890625e-05
+   },
+   "cluster_bootstrap": {
+    "mean": -0.020661234346262214,
+    "ci95": [
+     -0.03315278225381671,
+     -0.013151826186966371
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_shift1.45_1.0": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.020661234346262304,
+    "sd": 0.0006264339453781929,
+    "min": -0.021383275722532902,
+    "max": -0.020262641379289615,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.022217382533877533,
+     -0.019105086158647075
+    ],
+    "ci95_boot": [
+     -0.021383275722532902,
+     -0.020262641379289615
+    ],
+    "learned_only_mean": -0.020661234346262304
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -24.671943264529794,
+    "rel": -0.020661234346262197,
+    "ci95": [
+     -31.988149668612735,
+     -17.47660570381627
+    ],
+    "days_better": 19,
+    "days_worse": 1,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 5.7220458984375e-06,
+    "sign_test_p": 4.00543212890625e-05
+   },
+   "cluster_bootstrap": {
+    "mean": -0.020661234346262214,
+    "ci95": [
+     -0.03315278225381671,
+     -0.013151826186966371
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "ieee69_jpl_shift1.6_1.1": {
+   "seed_level": {
+    "n_seeds": 3,
+    "mean": -0.01979282882176612,
+    "sd": 0.0006193895624671682,
+    "min": -0.02049755401134925,
+    "max": -0.019334800549157507,
+    "n_no_change": 0,
+    "n_improved": 3,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.02133147779213628,
+     -0.018254179851395956
+    ],
+    "ci95_boot": [
+     -0.02049755401134925,
+     -0.019334800549157507
+    ],
+    "learned_only_mean": -0.01979282882176612
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -23.918740737614243,
+    "rel": -0.01979282882176639,
+    "ci95": [
+     -31.022998044967483,
+     -16.887589784404824
+    ],
+    "days_better": 19,
+    "days_worse": 1,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 5.7220458984375e-06,
+    "sign_test_p": 4.00543212890625e-05
+   },
+   "cluster_bootstrap": {
+    "mean": -0.01979282882176614,
+    "ci95": [
+     -0.031858392016730165,
+     -0.012481140466249823
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "transfer33to69_jpl": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.016666917957043666,
+    "sd": 0.0009426869295471104,
+    "min": -0.0179251361080364,
+    "max": -0.014637650696251475,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.017341275562280135,
+     -0.015992560351807197
+    ],
+    "ci95_boot": [
+     -0.01718424011365972,
+     -0.016081404649677875
+    ],
+    "learned_only_mean": -0.016666917957043666
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -19.902259823365295,
+    "rel": -0.016666917957043465,
+    "ci95": [
+     -26.396385975643284,
+     -13.208760833627077
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 4.76837158203125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.01666691795704367,
+    "ci95": [
+     -0.02754623617090558,
+     -0.009964065781197467
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  },
+  "transfer33to69_jpl_sourcemargins": {
+   "seed_level": {
+    "n_seeds": 10,
+    "mean": -0.01672232395846119,
+    "sd": 0.0009445258457913702,
+    "min": -0.017979191414941774,
+    "max": -0.01468759747912255,
+    "n_no_change": 0,
+    "n_improved": 10,
+    "n_worse": 0,
+    "ci95_t": [
+     -0.017397997045132525,
+     -0.016046650871789855
+    ],
+    "ci95_boot": [
+     -0.01723995005664202,
+     -0.016135298587657176
+    ],
+    "learned_only_mean": -0.01672232395846119
+   },
+   "day_level_seed_avg": {
+    "n_days": 20,
+    "diff_mean": -19.954971894357197,
+    "rel": -0.01672232395846114,
+    "ci95": [
+     -26.47254863541294,
+     -13.210660838478741
+    ],
+    "days_better": 18,
+    "days_worse": 2,
+    "days_tied": 0,
+    "tol": 0.001,
+    "wilcoxon_p": 4.76837158203125e-05,
+    "sign_test_p": 0.0004024505615234375
+   },
+   "cluster_bootstrap": {
+    "mean": -0.016722323958461183,
+    "ci95": [
+     -0.027656490045837527,
+     -0.010000729660997508
+    ],
+    "n_boot": 4000
+   },
+   "definition": "seed_level: n=#seeds, one relative change per policy. day_level_seed_avg: n=#test days, seed-averaged cost vs reference, paired by day. cluster_bootstrap: resamples seeds and days. Seeds share the test days, so day-level p-values are NOT independent-replication p-values."
+  }
+ },
+ "baseline_provenance": [
+  {
+   "site": "caltech",
+   "baseline": "pocs_k10_no_qp",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "pocs_k10_then_qp",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed0.3_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.09114583333333333,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed3.0_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.05520833333333333,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed30.0_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0005208333333333333,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_dual_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.08072916666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed0.3_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.09010416666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed3.0_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.05234375,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed30.0_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.00078125,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_dual_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.07890625,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed0.3_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.08958333333333333,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed3.0_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.04895833333333333,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_fixed30.0_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.00234375,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_raw_dual_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.08072916666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed0.3_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed3.0_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed30.0_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_dual_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed0.3_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed3.0_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed30.0_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_dual_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed0.3_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed3.0_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_fixed30.0_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "lagrangian_then_qp_dual_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "td3_raw_seed0",
+   "identical": false,
+   "viol33": 0.0005208333333333333,
+   "viol69": 0.05260416666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "td3_raw_seed1",
+   "identical": false,
+   "viol33": 0.0036458333333333334,
+   "viol69": 0.06484375,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "td3_then_qp_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "td3_then_qp_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "caltech",
+   "baseline": "reference_raw_no_qp",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.07291666666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "pocs_k10_no_qp",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "pocs_k10_then_qp",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed0.3_seed0",
+   "identical": false,
+   "viol33": 0.04348958333333333,
+   "viol69": 0.1703125,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed3.0_seed0",
+   "identical": false,
+   "viol33": 0.025520833333333333,
+   "viol69": 0.11848958333333333,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed30.0_seed0",
+   "identical": false,
+   "viol33": 0.003125,
+   "viol69": 0.0067708333333333336,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_dual_seed0",
+   "identical": false,
+   "viol33": 0.03697916666666667,
+   "viol69": 0.12916666666666668,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed0.3_seed1",
+   "identical": false,
+   "viol33": 0.04375,
+   "viol69": 0.16953125,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed3.0_seed1",
+   "identical": false,
+   "viol33": 0.027083333333333334,
+   "viol69": 0.12057291666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed30.0_seed1",
+   "identical": false,
+   "viol33": 0.0020833333333333333,
+   "viol69": 0.022135416666666668,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_dual_seed1",
+   "identical": false,
+   "viol33": 0.034375,
+   "viol69": 0.128125,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed0.3_seed2",
+   "identical": false,
+   "viol33": 0.04192708333333333,
+   "viol69": 0.16979166666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed3.0_seed2",
+   "identical": false,
+   "viol33": 0.027083333333333334,
+   "viol69": 0.11848958333333333,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_fixed30.0_seed2",
+   "identical": false,
+   "viol33": 0.0018229166666666667,
+   "viol69": 0.008854166666666666,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_raw_dual_seed2",
+   "identical": false,
+   "viol33": 0.03619791666666667,
+   "viol69": 0.13125,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed0.3_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed3.0_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed30.0_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_dual_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed0.3_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed3.0_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed30.0_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_dual_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed0.3_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed3.0_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_fixed30.0_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "lagrangian_then_qp_dual_seed2",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "td3_raw_seed0",
+   "identical": false,
+   "viol33": 0.054947916666666666,
+   "viol69": 0.15572916666666667,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "td3_raw_seed1",
+   "identical": false,
+   "viol33": 0.040364583333333336,
+   "viol69": 0.15104166666666666,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "td3_then_qp_seed0",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "td3_then_qp_seed1",
+   "identical": false,
+   "viol33": 0.0,
+   "viol69": 0.0,
+   "why": "differs (grid-dependent)"
+  },
+  {
+   "site": "jpl",
+   "baseline": "reference_raw_no_qp",
+   "identical": true,
+   "viol33": 0.054947916666666666,
+   "viol69": 0.14192708333333334,
+   "why": "same actions, grid-independent cost (no projection => the grid cannot change what is bought); only violations differ. NOT a copy-paste error."
+  }
+ ],
+ "notes": [
+  "ieee33_jpl_random_residual_v1repro: non-learning seeds ['seed3']; train cost [(825.96, 825.96)] (flat = gradient never moved the policy)",
+  "ieee69_jpl_random_residual_v1repro: non-learning seeds ['seed3']; train cost [(1323.26, 1323.26)] (flat = gradient never moved the policy)",
+  "ieee33_jpl_shift1.6_1.1 alpha=0.05 reference: raw violation rate 0.0820 EXCEEDS the bound 0.0607; the guarantee covers only (V and not F)=0.0000 with F=0.9987 (decomposition is nearly vacuous when F~1)",
+  "ieee33_jpl_shift1.6_1.1 alpha=0.05 random: raw violation rate 0.0823 EXCEEDS the bound 0.0607; the guarantee covers only (V and not F)=0.0000 with F=0.9995 (decomposition is nearly vacuous when F~1)",
+  "ieee33_jpl_shift1.6_1.1 alpha=0.05 seed0: raw violation rate 0.0831 EXCEEDS the bound 0.0607; the guarantee covers only (V and not F)=0.0000 with F=0.9984 (decomposition is nearly vacuous when F~1)",
+  "ieee69_jpl_shift1.6_1.1 alpha=0.05 reference: raw violation rate 0.0990 EXCEEDS the bound 0.0607; the guarantee covers only (V and not F)=0.0000 with F=0.9995 (decomposition is nearly vacuous when F~1)",
+  "ieee69_jpl_shift1.6_1.1 alpha=0.05 random: raw violation rate 0.0990 EXCEEDS the bound 0.0607; the guarantee covers only (V and not F)=0.0000 with F=0.9995 (decomposition is nearly vacuous when F~1)",
+  "ieee69_jpl_shift1.6_1.1 alpha=0.05 seed0: raw violation rate 0.0990 EXCEEDS the bound 0.0607; the guarantee covers only (V and not F)=0.0000 with F=0.9995 (decomposition is nearly vacuous when F~1)"
+ ]
+}

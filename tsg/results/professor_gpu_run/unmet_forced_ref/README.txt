@@ -1,0 +1,1 @@
+Professor re-run of 69/Caltech, lambda_u=1, with the reference FORCED to safe_uncontrolled (cost 332.0). Policy 317.3, -4.37%. The tuned (cheapest feasible) reference at lambda_u=1 is edf_cap_0.35 (cost 321.5) and gives -1.94% (../unmet/ieee69_caltech_c1.0.json, used in the paper). Do not cite -4.37% as the headline: it compares against a weaker rule.

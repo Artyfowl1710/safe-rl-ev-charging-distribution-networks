@@ -1,0 +1,306 @@
+\ifdefined\XeTeXversion\RequirePackage[T1]{fontenc}\fi
+\documentclass[letterpaper,journal]{IEEEtran}
+\ifdefined\XeTeXversion\renewcommand{\ttdefault}{ptm}\fi
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{array,booktabs,multirow}
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{xcolor}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\newtheorem{prop}{Proposition}
+\newtheorem{rem}{Remark}
+\newcommand{\ldf}{\mathrm{LDF}}
+\newcommand{\ac}{\mathrm{AC}}
+\newcommand{\Pro}{\Pi}
+
+\begin{document}
+
+\title{Residual Learning for EV Charging Dispatch with a Differentiable Twin and Quadratic-Program Projection}
+
+\author{Mihir Khatri and Rajesh Kolluri
+\thanks{M. Khatri is with the Sardar Patel Institute of Technology (SPIT), Mumbai, India (e-mail: mihir.khatri24@spit.ac.in).}
+\thanks{R. Kolluri is with the Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kancheepuram, Chennai, India.}}
+
+\markboth{IEEE Transactions on Smart Grid, Vol. XX, No. X, 2026}%
+{Khatri and Kolluri: Residual Learning for EV Charging Dispatch with a Differentiable Twin and QP Projection}
+
+\maketitle
+
+\begin{abstract}
+Learned electric-vehicle (EV) charging controllers on distribution feeders must respect voltage and thermal limits at every step. We ask what a learned policy adds behind an exact safety layer. A residual charging policy is trained end-to-end through a differentiable feeder twin and deployed behind an exact quadratic-program (QP) safety layer whose LinDistFlow rows are tightened by conformally calibrated margins (static in all reported dispatch runs; adaptive conformal inference is evaluated separately); every executed dispatch is audited by an exact AC power-flow solver. On two radial feeders (IEEE 33- and 69-bus) and two ACN-Data sites, we find that (i) safety comes from the QP, not the policy: every method behind it, learned or not, records zero violations at nominal load, while the reference rule alone would violate limits on up to 14\% of steps; (ii) the policy lowers cost against a violation-free reference by 1.8--7.8\% (1.3--7.2\% on 40 further days; the IEEE-33/Caltech interval includes zero), through unmet-energy recovery and, on IEEE-33/JPL, lower demand charges, not through cheaper energy, and the gain grows with the price of unmet energy ($-$1.1\% to $-$6.3\% at 1~\$/kWh and $-$2.7\% to $-$9.2\% at 4 across the four worlds with the full protocol, the reference being re-tuned at each price); (iii) it beats model-free TD3 by 9--33\% and POCS by 2--10\% but ties the best fixed-penalty Lagrangian on three of four worlds; (iv) under 60-minute departure errors the saving shrinks but persists, and the policy is 1.8--8.7\% cheaper than full-horizon receding-horizon optimisation, which no longer beats the reference in three of four worlds; and (v) the saving can reverse under a new tariff without retraining (IEEE-33/Caltech), and the conformal margin gives limited protection against background-load error. A foresight experiment through the twin indicates at least 0.4--2.7 points of headroom left by amortised training.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Safe reinforcement learning, differentiable simulation, residual policy, safety layer, conformal prediction, LinDistFlow, EV charging, distribution networks.
+\end{IEEEkeywords}
+
+%% =====================================================================
+\section{Introduction}
+\IEEEPARstart{R}{einforcement} learning is increasingly proposed for electric-vehicle (EV) charging dispatch \cite{wan,li}, where distribution-network voltage and branch thermal limits make constraint satisfaction a first-order requirement. Safe reinforcement learning has developed largely around two mechanisms: a penalty or Lagrangian multiplier that enforces constraints in expectation, and a projection layer that maps each proposed action onto a feasible set at every step using a network model \cite{achiam,dalal,optnet}. Projection layers introduce an under-examined interaction with gradient-based training. A projection onto a polyhedral set $\{p:\,Gp\le h\}$ is piecewise linear and non-injective, and cheaper in-loop surrogates---such as uniformly rescaling the action until the tightest constraint is satisfied---are non-smooth at the faces and corners of the set. When a policy is trained by differentiating through a simulator, the Jacobian of this restoration operator determines which directions in policy-parameter space receive any learning signal \cite{suh,metz}.
+
+This paper investigates how much value a learned residual policy adds behind an exact QP safety layer for network-constrained EV charging, and examines both its training geometry and its operational robustness on a simulation testbed with an exact AC solver as ground truth: EV charging hubs attached to the IEEE 33-bus \cite{baranwu} and 69-bus radial distribution feeders replaying real sessions from ACN-Data \cite{acn}. Every 15 minutes, the controller selects per-port charging powers subject to voltage and branch-loading constraints enforced via conformally tightened LinDistFlow rows, while executed actions are evaluated by an exact AC branch-flow solve \cite{farivar}.
+
+Across two feeders and two charging sites, the residual policy achieves zero nominal exact-AC violations in every configuration, has a negative point estimate against the violation-free reference in all eight feeder--site--split combinations (1.8--7.8\% on the random split; intervals exclude zero in seven), and remains cheaper than the violation-free reference under 60-minute departure-time uncertainty where receding-horizon optimisation loses its advantage. At the same time, our multiplicity-aware evaluation transparently bounds what is established: under nominal conditions, the policy ties the best fixed-penalty Lagrangian on both IEEE-33 cases and (after Bonferroni/Holm adjustment) on IEEE-69/Caltech, ties full-horizon MPC on IEEE-69/Caltech, and yields mixed evidence on the uncongested IEEE-33/Caltech configuration. Our contributions are:
+\begin{enumerate}
+\item An attribution of safety and value in learned EV dispatch behind an exact QP: a side-by-side comparison with POCS, Lagrangian, TD3, heuristics and MPC under one evaluator, a billing-term decomposition showing that the saving is mainly service recovery (plus peak shaving on IEEE-33/JPL) rather than price arbitrage, and retraining tests at other tariffs and unmet-energy prices;
+\item A paired, multiplicity-aware evaluation, including 40 additional disjoint days per case, 30--60~min departure-time uncertainty, background-load error and a robustness map that states what was and was not tested;
+\item A local Jacobian analysis of three in-loop restoration devices (ray scaling, Cimmino-averaged projection, inward-gradient clamp) with ten-seed ablations, and a differentiable-twin foresight experiment that indicates at least part of the headroom left by amortised training; and
+\item Control and stress tests showing that the static conformal margin changes nominal cost by at most 0.4\%, does not drive the zero-violation outcome, and offers only limited protection against background-load error up to $1.75\times$.
+\end{enumerate}
+
+%% =====================================================================
+\section{Background, Problem and Related Work}\label{sec:domain}
+\textit{EV charging hubs.} A charging hub comprises $K$ ports connected to one or more buses of a radial feeder. Each session has an arrival time, departure time, requested energy, and rated power; the operating cost combines time-of-use energy charges, a penalty on undelivered energy at departure, and a demand charge on the episode peak aggregate power. Ports sharing a lateral depress downstream voltages and load upstream branches, coupling the per-port decisions through the feeder.
+
+\textit{Network model.} For a radial feeder with branch $(i,j)$ of resistance $r_{ij}$ and reactance $x_{ij}$, the exact branch-flow equations \cite{farivar} with squared voltage magnitude $v_i$ are
+\begin{align}
+P_{ij}&=p_j+\!\!\sum_{k:\,j\to k}\!\!P_{jk}+r_{ij}\,\ell_{ij},\quad \ell_{ij}=\tfrac{P_{ij}^2+Q_{ij}^2}{v_i},\label{eq:bf1}\\
+v_j&=v_i-2\,(r_{ij}P_{ij}+x_{ij}Q_{ij})+(r_{ij}^2+x_{ij}^2)\,\ell_{ij},\label{eq:bf2}
+\end{align}
+with the analogous recursion for reactive flow $Q_{ij}$. Setting $\ell_{ij}\equiv0$ yields LinDistFlow \cite{baranwucap,baranwu}, making squared voltages and branch flows affine in nodal injections. We denote the exact backward--forward sweep solution by $\ac$ and the linearisation by $\ldf$. The omitted loss term $\ell_{ij}$ scales quadratically with branch current, producing the load-dependent model error that the conformal margins are meant to absorb. Both feeders are balanced and single-phase; three-phase unbalance and mutual coupling are outside the present scope.
+
+\textit{Safety layers, conformal prediction, and pathwise gradients.} A safety layer projects a proposed action onto a model-based feasible set, typically via a QP \cite{optnet,cvxpylayers,dalal}; its physical reliability is bounded by the accuracy of the underlying model. Split-conformal prediction \cite{vovk,lei,angelopoulos} turns exchangeable calibration residuals into finite-sample margins, while adaptive conformal inference (ACI) \cite{aci} preserves long-run coverage under distribution shift via online feedback. In a differentiable simulator, pathwise gradients backpropagate episode cost directly through rollouts \cite{heess,shac}, offering lower variance than score-function estimators but risking bias or vanishing signals at discontinuities and stiff constraints \cite{suh,metz}. Here, non-smoothness arises from box/SoC clipping, the running-maximum demand charge, and the polyhedral restoration operator.
+
+\textit{Related work.} Safe EV charging has been studied via constrained RL \cite{li}, safety-aware RL on distribution networks \cite{fan} and deployment projection \cite{dalal,optnet}; \cite{su} reviews safe RL for power systems more broadly. Physics-informed TD3 (PI-TD3) differentiates an actor objective through power-flow rollouts \cite{pitd3}; we instead optimise the episode rollout cost directly over a residual around a violation-free reference, analyse the restoration Jacobian, and evaluate behind a numerically solved deployment QP. We include no matched PI-TD3 re-implementation. Non-learning optimisation remains the standard benchmark: the Adaptive Charging Network (ACN) employs convex MPC scheduling \cite{acn_framework}, and network-constrained charging has been formulated via multi-period OPF and real-time linearised MPC \cite{dehoog,shi_mpc,gupta_mpc}.
+
+%% =====================================================================
+\section{Problem Formulation}\label{sec:form}
+\textit{Pipeline.} Fig.~\ref{fig:pipeline} summarises the training and deployment architecture. A causal policy proposes per-port charging powers, a safety layer projects them onto the conformally tightened LinDistFlow polytope $\{p:\,G_tp\le h_t\}$, and an exact AC simulator evaluates the executed dispatch. Every method shares identical test days, tariffs, safety layer, and cost function; the reference rule is selected on training days only, and differences are paired by day with bootstrap intervals. Training gradients flow through the differentiable twin, whereas all end-to-end dispatch results report simulator cost under the exact deployment QP and exact-AC evaluation.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figs/fig_pipeline.pdf}
+\caption{Architecture. \textit{Offline loop (top):} the ten-feature state drives the residual policy $u_{\rm base}+\beta\,\delta_\theta$, followed by the inward-gradient clamp, ten-step Cimmino restoration with a ray-scaling certificate and the double-precision twin; pathwise Adam backpropagation updates $\theta$. \textit{Live loop (bottom):} the frozen policy's proposal is projected by an exact QP onto LinDistFlow rows tightened by world-model offsets and static conformally calibrated margins, and the dispatch is audited by the exact AC solver. ACI trackers are not part of this loop in the reported dispatch runs; they are evaluated separately.}\label{fig:pipeline}
+\end{figure*}
+
+\textit{Notation.} Discrete time steps $t=1,\dots,T$ have length $\Delta t=0.25$~h. Synthetic checks use $T=96$ (24~h), while real-session episodes use $T=192$ (48~h): arrivals occur during the first 24~h, and the second 24~h allows late-arriving sessions to depart after midnight so energy accounting closes within the episode. Ports are indexed by $k=1,\dots,K$; occupancy $o_{k,t}\in\{0,1\}$, port rating $\bar p_{k,t}$, battery capacity $C_k$, initial and target SoC $s^0_k, s^{\rm tgt}_k$, and departure step $d_k$ are exogenous. Powers are expressed in per unit of $S_b$.
+
+\textit{Unidirectional charging dynamics.} All end-to-end experiments use unidirectional charging ($p_{k,t}\ge0$; bidirectional operation is outside the present scope):
+\begin{equation}
+s_{k,t+1}=\Pi_{[0,1]}\!\left(s_{k,t}+\frac{\Delta t}{C_k}\,\eta(s_{k,t})\,p_{k,t}\right),\label{eq:soc}
+\end{equation}
+with SoC-dependent efficiency taper $\eta(s)=\eta_0-\kappa(s-\tfrac12)^2$, $\eta_0=0.95$, and $\kappa=0.22$. Charging power satisfies $0\le p_{k,t}\le\bar p^{\,c}_{k,t}$, where $\bar p^{\,c}_{k,t}=\min\{\bar p_{k,t},(s_{\max}-s_{k,t})C_k/(\eta_0\Delta t)\}\,o_{k,t}$.
+
+\textit{Network constraints.} Under LinDistFlow, squared bus voltages and polygonal apparent-power thermal cuts are affine in the port power vector $p_t$. Voltage limits $[0.95,1.05]$~p.u. and thermal ratings therefore form the time-varying polytope
+\begin{equation}
+G_t\,p_t\le h_t(\tau),\label{eq:poly}
+\end{equation}
+where $h_t(\tau)$ absorbs exogenous feeder load, branch ratings, and conformal margins $\tau$.
+
+\textit{Operating cost.} With time-of-use price $c_t$, unmet-energy penalty $\lambda_u=2$~\$/kWh, and peak demand charge $\lambda_{\rm pk}$ in \$/kW per episode,
+\begin{equation}
+\begin{split}J={}&\sum_{t=1}^{T} c_t\Delta t\,\mathbf 1^\top p_t+\lambda_u\sum_{k=1}^{K} C_k\big(s^{\rm tgt}_k-s_{k,d_k}\big)_+\\&+\lambda_{\rm pk}\max_{t}\mathbf 1^\top p_t.\end{split}\label{eq:cost}
+\end{equation}
+
+\textit{Control and calibration problems.} The control objective is to find a causal policy $p_t=\pi(\mathcal I_t)$ minimising $\mathbb E[J]$ subject to \eqref{eq:poly} at every step and exact-AC feasibility. For calibration, let $e_t=\max_i|v^\ldf_{i,t}-v^\ac_{i,t}|$ be the two-sided voltage error (LinDistFlow error can take either sign, so both voltage bounds are tightened) and $\sigma_t=\max_b(S^\ac_{b,t}-S^\ldf_{b,t})_+/\bar S_b$ be the one-sided rating-normalised flow error. The margin $\tau$ targets $\Pr(\text{all exact-AC limits hold at }t)\ge 1-\alpha$. No perfect-foresight lower bound on exact-AC cost is reported: the non-learning optimisers in Section~\ref{sec:res-mpc} serve as strong comparators rather than lower bounds.
+
+%% =====================================================================
+\section{Proposed Methods}\label{sec:methods}
+\subsection{Conformal Margins Under Shift}
+Given a nonconformity score $s_t$ and target coverage $1-\alpha$, ACI updates a working miscoverage level $\alpha_{t+1}=\alpha_t+\gamma(\alpha-\mathbf 1[s_t>q_t])$ and sets $q_t$ to the empirical $(1-\alpha_t)$ quantile of recent scores \cite{aci}. A violation lowers $\alpha_t$ and widens the margin; a feasible step raises it. Telescoping bounds long-run miscoverage error by $(\max\{\alpha_1,1-\alpha_1\}+\gamma)/(\gamma T)$ for any score sequence \cite{aci}. All reported dispatch-cost runs apply the static margin $(\tau_v,\tau_s)$ calibrated on held-out days; the ACI update and its coverage bound are exercised only in the separate online-certificate and attack runs. For multi-constraint feeders we use a single $(1-\alpha)$ quantile of the rating-normalised maximum $\max_b e_b/\bar S_b$; independent row-wise and Bonferroni margins are alternatives that we do not evaluate here.
+
+\subsection{Violation-Free Reference Rule}
+The reference rule selects the lowest-cost violation-free policy on training days from projected full-rate charging and an earliest-deadline-first (EDF) rule with site power cap swept from 1.0 down to 0.1. This selects full-rate charging through the QP on IEEE-33/JPL, IEEE-69/JPL, and IEEE-69/Caltech, and EDF with cap 0.6 on IEEE-33/Caltech. Because this reference is a simple violation-free yardstick rather than a strongly tuned optimiser, Section~\ref{sec:res-mpc} benchmarks against stronger heuristics and receding-horizon linear programmes.
+
+\subsection{Differentiable Twin and Restoration Geometry}
+For fixed exogenous session data, the episode cost \eqref{eq:cost} is an almost-everywhere differentiable function of the action sequence. The double-precision twin implements \eqref{eq:soc}--\eqref{eq:cost}; exact AC power flow is never inside the twin and is used solely for deployment evaluation. Actions violating \eqref{eq:poly} inside the rollout must be restored, and the restoration Jacobian governs the training gradient.
+
+\subsubsection{Ray Scaling and Its Radial Null Space}
+Uniform ray scaling sets $\tilde p=\xi(p)\,p$ with $\xi(p)=\min\{1,\min_{i:(Gp)_i>0}h_i/(Gp)_i\}$. It is inexpensive and always feasible when $h>0$, but structurally annihilates radial sensitivity.
+\begin{prop}\label{prop:ray}
+Let $h>0$ and suppose the minimum defining $\xi(p)$ is attained at a row $i^\star$ with $(Gp)_{i^\star}>h_{i^\star}$, so $\xi(p)<1$. Then $\tilde p(cp)=\tilde p(p)$ for all $c>0$ in a neighbourhood of $1$; hence $(\partial\tilde p/\partial p)\,p=0$, and for any differentiable loss $\mathcal L$, $\nabla_p\mathcal L(\tilde p(p))^\top p=0$.
+\end{prop}
+\emph{Proof in Appendix~\ref{app:proofs}.} Geometrically, ray scaling collapses every point on an open ray from the origin onto the same boundary point, placing the radial direction in the Jacobian's null space. Whenever a constraint binds, the policy receives gradient information only orthogonal to $p$---learning how to \emph{redistribute} power across ports, but receiving zero local signal on aggregate power scale.
+
+\subsubsection{Cimmino-Averaged Orthogonal Projection}
+Let $V_k=\{i:(Gp_k)_i>h_i\}$ denote the violated rows at iterate $k$. For $k=0,\dots,n-1$ and relaxation $\omega\in(0,2)$, we iterate
+\begin{equation}
+p_{k+1}=\Pi_{[\underline p,\bar p]}\!\left(p_k-\frac{\omega}{\max(1,|V_k|)}\sum_{i\in V_k}\frac{(g_i^\top p_k-h_i)}{\|g_i\|^2+\varepsilon}\,g_i\right),\label{eq:cim}
+\end{equation}
+followed by one ray scaling as a floating-point feasibility certificate. The $1/\max(1,|V_k|)$ factor is the Cimmino averaging weight \cite{cimmino,censor}.
+\begin{prop}\label{prop:cim}
+For a fixed violated set $V$ with $|V|=m$, away from box bounds and with $\varepsilon=0$, one step of \eqref{eq:cim} has Jacobian $J=I-\frac{\omega}{m}\sum_{i\in V}P_i$, where $P_i=g_ig_i^\top/\|g_i\|^2$. Its eigenvalues lie in $[1-\omega,1]$. At $\omega=1$, $J$ is singular if and only if all $g_i$ ($i\in V$) are parallel, with null space spanned by the common normal rather than the ray through $p$. By contrast, the unaveraged Jacobi map $J_{\rm sum}=I-\omega\sum_{i\in V}P_i$ with $\omega=\tfrac12$ and $m>4$ parallel rows has eigenvalue $1-\omega m<-1$ and overshoots.
+\end{prop}
+\emph{Proof in Appendix~\ref{app:proofs}.} Unlike ray scaling, one Cimmino step retains radial gradient unless $p\parallel g$, while averaging prevents overshoot when multiple near-parallel feeder constraints bind simultaneously. Section~\ref{sec:res-abl} tests how much of this local sensitivity survives ten iterations plus the final scaling certificate and whether it accounts for the empirical cost gain.
+
+\subsubsection{Inward-Gradient Clamp}
+A residual policy $u=\mathrm{clip}(u_{\rm base}+\beta\,\delta_\vartheta(x),0,1)$ with $\delta_\vartheta(x)\in[-1,1]$ starts at the reference when the output layer is zero-initialised. Because $u_{\rm base}\in\{0,1\}$ lies on the clip boundary, standard autograd implementations that assign zero derivative at bounds freeze training.
+\begin{prop}\label{prop:clip}
+If the clip has zero derivative at its bounds and $\delta_\vartheta\equiv0$, the gradient of the cost with respect to every policy parameter vanishes at initialisation for any differentiable downstream operator.
+\end{prop}
+\emph{Proof in Appendix~\ref{app:proofs}.} We replace the clip's backward pass while keeping its forward pass unchanged: incoming gradient $g$ passes through inside $[0,1]$ and, outside $[0,1]$, passes through only when the descent step $-g$ points back into the feasible interval (\emph{inward-gradient clamp}). This eliminates the initial stationary point and keeps gradients alive if an early Adam update pushes pre-activations outside $[0,1]$.
+
+\subsubsection{Policy Architecture and Training}
+At each rollout step, the policy output passes through the inward-gradient clamp and ten Cimmino steps \eqref{eq:cim} plus a ray-scaling certificate, advancing the twin dynamics and cost. The policy is a causal network shared across ports taking ten per-port features (price level and rank, SoC, energy deficit, remaining time, urgency, rating, site load, and running peak) with a zero-initialised output layer. Training uses Adam on mean training-day cost (150 iterations, learning rate $3\times10^{-3}$, gradient-norm clip 5, residual authority $\beta=1$, no critic).
+
+\subsection{Residual World Model and Feasibility Diagnostics}\label{sec:cert}
+The residual world model predicts next-step voltage, branch flow, and SoC as $\hat s_{t+1}=F_{\rm base}(s_t,a_t)+N_\theta(s_t,a_t)$, where $F_{\rm base}$ is the analytic LinDistFlow/SoC model and $N_\theta$ is a small near-zero-initialised network trained on MSE plus a Kirchhoff-voltage-law penalty. Because conformal margins are tail quantities, correcting systematic bias in $F_{\rm base}$ can tighten the tail quantile even when mean error barely changes. In the certificate runs, separate ACI trackers govern voltage and rating-normalised flow scores, each at level $\alpha/2$ \cite{aci}; the dispatch runs use the static margins. We log $V_t$ when exact-AC simulation violates a physical limit (distinct from QP solver status).
+
+%% =====================================================================
+\section{Dataset and Experimental Setup}\label{sec:setup}
+\textit{Sessions and disjoint splits.} Real charging sessions come from ACN-Data \cite{acn}: Caltech (54 ports) and JPL (52 ports), 2018--2021, weekdays only. The end-to-end study uses a random split of 50 weekdays per site (30 train, 20 test) and a chronological 2019 split (30 train weekdays from 1 Jan to 2 Aug; 20 test weekdays from 9 Aug to 31 Dec). Checking the archived test-date schedules across all eight configurations confirms that \textbf{no two test episodes overlap in time}: consecutive 48-h test start dates are separated by at least 18~days on JPL and 21~days on Caltech for the random split, and at least 7~days on both sites for the chronological split ($0/19$ overlaps in every split).
+
+\textit{Tariffs and feeders.} All end-to-end runs use an SCE time-of-use stand-in schedule with demand charge $\lambda_{\rm pk}=1.5$~\$/kW per 48-h episode peak and unmet-energy penalty $\lambda_u=2$~\$/kWh. We use the balanced single-phase IEEE 33-bus \cite{baranwu} (32 branches, unscaled peak 3.715~MW) and IEEE 69-bus (68 branches, 3.802~MW) feeders ($S_b=1$~MVA, $V_b=12.66$~kV). Ports are grouped into three hubs at electrically deep buses (18, 17, 16 on IEEE-33; 27, 26, 25 on IEEE-69) receiving 51\%, 31\%, and 18\% of ports at unity power factor. Branch thermal limits use eight polygonal cuts on $(P,Q)$ with configured rating $1.35\times$ nominal downstream base flow plus $0.55\times$ downstream charger nameplate capacity. Base load is scaled by $0.75$, and the stress regime doubles EV load while capping hub capacity at two thirds of site rating so network constraints bind.
+
+\textit{Protocol and baselines.} For each feeder--site pair and split, ten residual policies (seeds 0--9) are trained in PyTorch (double precision) and evaluated behind the exact CVXPY/Clarabel/OSQP deployment QP and exact-AC solver, with a static conformal margin calibrated on 8 calibration days (ACI, with $\gamma=0.05$ and a 500-step window, is used only in the separate certificate runs). All baselines run behind the same deployment QP and exact-AC evaluator:
+\begin{itemize}
+\item \textit{Learned baselines (10 seeds each):} 10-step POCS; Lagrangian penalty on twin normalised violation with fixed $\lambda\in\{0.3,3,30\}$ (post-hoc sweep favouring the baseline) and dual ascent; and a lightly tuned model-free soft-penalty TD3 agent \cite{td3} with residual structure \cite{johannink,silverres} and potential-based shaping \cite{ng} (60 episodes).
+\item \textit{Non-learning baselines:} Online ToU-greedy and Optimal-Available (OA-peak) heuristics, and receding-horizon linear programmes (MPC-$H$) with window $H\in\{1,4,16,\text{full}\}$. Consistent with the archived run configurations, finite-horizon variants ($H\in\{1,4,16\}$) replan at every 15-min step, whereas full-horizon MPC (\texttt{MPC-full}, $H$ to episode end) replans every four steps (hourly) in the nominal comparison and every step in the departure-error comparison (Fig.~\ref{fig:dep}). MPC observes connected vehicles and exact day-ahead prices and feeder load through the same tightened rows, without arrival forecasts, and uses constant charging efficiency (ignoring the SoC taper).
+\end{itemize}
+
+\textit{Departure-time uncertainty and statistics.} To evaluate robustness to user input errors, controllers observe remaining dwell times perturbed at arrival by zero-mean Gaussian noise of 0, 30, or 60~min while vehicles depart at true times; policies are \emph{not} retrained with noisy departures. Following \cite{henderson,agarwal}, we separate seed-level $t$-intervals, day-paired intervals and Wilcoxon signed-rank tests (averaging seeds per day on the 20 disjoint test days), and joint cluster bootstraps (4,000 resamples). Multiplicity across the 16 Lagrangian comparisons (4 worlds $\times$ 4 variants) is controlled via Bonferroni intervals and Holm-adjusted $p$-values. Confirmatory comparisons are the four random-split savings against the reference and the Lagrangian family; the chronological, extra-day, stress, retraining, ablation and extended-grid results are descriptive and unadjusted.
+
+%% =====================================================================
+\section{End-to-End Results}\label{sec:results}
+All costs are reported in \$/episode over the 20 disjoint 48-h test episodes under exact deployment QP projection and exact-AC evaluation.
+
+\subsection{Nominal Dispatch Cost and Generalisation}\label{sec:res-main}
+Table~\ref{tab:main} reports random-split costs and Fig.~\ref{fig:forest}a shows all twelve feeder--site--split configurations (including the 40 fresh days). Every trained seed improves on the violation-free reference with \textbf{zero exact-AC violations}. Random-split savings are largest on IEEE-33/JPL ($-$7.80\%, 18/20 days better, cluster CI [$-$9.82, $-$5.95]\%) and IEEE-69/Caltech ($-$5.78\%, 16/20 better), and smaller on IEEE-69/JPL ($-$2.05\%, 19/20 better) and IEEE-33/Caltech ($-$1.76\%, 12/20 better, Wilcoxon $p=0.076$). On the chronological 2019 split (Fig.~\ref{fig:forest}a), savings remain statistically below zero on IEEE-33/JPL ($-$7.6\%), IEEE-69/JPL ($-$1.4\%), and IEEE-69/Caltech ($-$3.0\%), while IEEE-33/Caltech ($-$0.8\%, 8/20 days better, $p=0.73$) is inconclusive because the unprojected reference already has zero violations on that lightly loaded feeder.
+
+\input{generated/tab_main.tex}
+
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{figs/fig_forest_v4.pdf}\caption{(a) Cost change of the proposed residual policy against the violation-free reference on three splits: random split and chronological 2019 (cluster-bootstrap 95\% intervals, 10 seeds, 20 test days each) and 40 additional disjoint held-out days (evaluation only, static conformal margin, day-level bootstrap interval; days better/worse 35/5, 38/2, 21/18 and 33/7 for 33/JPL, 69/JPL, 33/Caltech and 69/Caltech). (b) Proposed minus learned baselines behind the same deployment QP, paired over the 20 test days with day-bootstrap 95\% intervals.}\label{fig:forest}\end{figure*}
+
+\textit{Episode sensitivity and 40 additional held-out days.} Leave-one-episode-out deletion preserves a positive mean saving against the reference in all eight configurations. Evaluating the frozen saved policies without retraining on \textbf{40 additional disjoint days} per case (Fig.~\ref{fig:forest}(a)) confirms reductions of 7.17\%, 4.71\%, and 2.07\% (intervals strictly below zero) on IEEE-33/JPL, IEEE-69/Caltech, and IEEE-69/JPL, while IEEE-33/Caltech stays mixed ($-$1.29\%, CI [$-$2.88, $+$0.03]\%, 21/18 better/worse). Pooling all 60 days per case (stratified day bootstrap) yields $-$7.4\% [$-$8.5, $-$6.2], $-$2.1\% [$-$2.7, $-$1.6], $-$1.4\% [$-$2.6, $-$0.4], and $-$5.1\% [$-$6.2, $-$4.0] (53, 57, 33, and 49 of 60 days better). For IEEE-33/Caltech the pooled interval excludes zero, but the day-level signed-rank test is borderline ($p=0.052$) and the 40 fresh days alone are inconclusive; we therefore treat IEEE-33/Caltech as mixed evidence.
+
+
+\textit{Replication on a second batch.} A second, disjoint batch of 40 unused days (evaluation only, same frozen policies and static margin) reproduces the pattern: $-$7.75\% [$-$9.12, $-$6.08] on IEEE-33/JPL (34/6 days better) and $-$2.20\% [$-$3.02, $-$1.59] on IEEE-69/JPL (34/6), while IEEE-33/Caltech is again inconclusive ($-$0.80\%, [$-$2.40, $+$0.37], 17/23 days better/worse). IEEE-69/Caltech gives $-$5.09\% [$-$6.59, $-$3.70] (33/7). Across 80 fresh days the IEEE-33/Caltech effect is therefore small (about 1\%) and not distinguishable from zero.
+
+\subsection{Billing-Term Decomposition}\label{sec:res-where}
+Fig.~\ref{fig:mech}(a) splits random-split savings by billing component for all four worlds (ten seeds each); unmet energy falls from 115 to 98, 433 to 417, 82 to 79 and 141 to 128~kWh per episode on IEEE-33/JPL, IEEE-69/JPL, IEEE-33/Caltech and IEEE-69/Caltech. The unmet-energy penalty accounts for 58\%, 132\%, 105\% and 92\% of the total saving on IEEE-33/JPL, IEEE-69/JPL, IEEE-33/Caltech and IEEE-69/Caltech. Excluding the unmet-energy penalty, the policy is cheaper on IEEE-33/JPL ($-$4.7\%) but dearer on IEEE-69/JPL ($+$2.4\%) and IEEE-33/Caltech ($+$0.1\%) and slightly cheaper on IEEE-69/Caltech ($-$1.1\%), all as a share of non-unmet cost. Re-pricing the fixed policies' unmet energy, the net saving persists at every price $\lambda_u\ge0$ on IEEE-33/JPL and for $\lambda_u\gtrsim0.5$ and $\gtrsim0.1$~\$/kWh on IEEE-69/JPL and IEEE-33/Caltech, (on IEEE-69/Caltech at every price), though these fixed policies were not retrained at alternative prices. Retraining on IEEE-33/JPL at $\lambda_u\in\{0.5,2,4\}$ (10 training days, two seeds, reference re-tuned) gives $-$1.9\%, $-$6.9\% and $-$7.7\% respectively, with zero violations. The gain grows with the value placed on service (on IEEE-33/Caltech, with the reference re-tuned, $\lambda_u=0.5$ gives $-$5.6\% only by serving 16 points less energy, and $\lambda_u=4$ gives $-$3.0\% with an interval that includes zero) and reflects a service--peak trade-off rather than price arbitrage. Served energy falls on the chronological IEEE-33/JPL (90.5\% to 87.5\%) and IEEE-69/JPL (62.8\% to 59.6\%) splits and on the 40 extra IEEE-33/JPL days (90.2\% to 88.6\%), so part of the gain there coincides with less delivered energy.
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.98\textwidth]{figs/fig_mechanism.pdf}\caption{Mechanism of the saving. (a) Change in each billing term against the reference (\$/episode; label: total change) for the default tariff and unmet-energy price ($\lambda_u=2$; ten seeds) and for policies retrained on another tariff or $\lambda_u$ (asterisk; IEEE-33/JPL, 10 training days, two seeds). The saving comes from unmet-energy and demand charges; energy charges do not fall. (b) Cost change against the reference as the unmet-energy price varies (IEEE-33/JPL; points: seed mean, bars: seed range). (c) Break-even view: change in non-unmet cost against unmet energy saved; a point below the line for a price $\lambda_u$ means the policy is cheaper at that price (lines: $\lambda_u=0.5$ and $2$; break-even $\approx0.5$ on IEEE-69/JPL and $\approx0.1$ on IEEE-33/Caltech).}\label{fig:mech}\end{figure*}
+
+\subsection{Matched Learned Baselines Behind the Same QP}\label{sec:res-base}
+\input{generated/tab_side.tex}
+Table~\ref{tab:side} puts all methods side by side. Fig.~\ref{fig:forest}b compares the proposed policy against ten-seed Lagrangian and TD3 baselines behind the same deployment QP. The policy outperforms lightly tuned model-free TD3 (ten-seed mean, by 9--33\%) and 10-step POCS (by 2--10\%) in all four worlds, and beats every Lagrangian variant on the most congested case, IEEE-69/JPL ($-$0.6\% to $-$5.5\%, all intervals excluding zero). However, against the best fixed-penalty Lagrangian ($\lambda=0.3$, chosen by post-hoc sweep over three values), differences are inconclusive on both IEEE-33 cases ($-$0.03\% at JPL, $-$0.6\% at Caltech) and on IEEE-69/Caltech after Bonferroni adjustment over the 16-comparison family ($-$1.6\%, adjusted CI [$-$3.44, $+$0.28]\%, Holm $p=0.08$). A supplementary three-seed extension of the grid below 0.3 ($\lambda\in\{0,0.03,0.1\}$; day-level intervals, not adjusted for these extra comparisons) leaves both IEEE-33 worlds tied (0.1--0.5\% cheaper, all intervals include zero) and keeps a modest advantage on IEEE-69: 0.5--1.0\% on JPL and 1.3--1.7\% on Caltech. Without the QP, the reference, Lagrangian and TD3 policies violate exact-AC limits on up to 17\% of steps on IEEE-69.
+
+\textit{Where safety and gain come from.} Without the QP, the violation-free reference rule would violate network limits on 5.5\%, 14.2\%, 0\% and 7.3\% of steps (IEEE-33/JPL, 69/JPL, 33/Caltech, 69/Caltech); behind the QP every method reported here, learned or not, records zero violations at nominal load (under background-load or impedance error all methods violate alike, Section~\ref{sec:res-cert}), so safety is attributable to the exact projection and not to the learned policy. What learning changes is how hard the QP must work: the mean fraction of the dispatch removed by the QP is lower for the policy than for the reference in all four worlds (0.053 vs 0.163, 0.354 vs 0.414, 0.002 vs 0.002, 0.175 vs 0.237), consistent with the cost gains, though we do not establish this link causally.
+
+\textit{Data efficiency.} On IEEE-33/JPL, 2, 5 or 10 of the 30 training days (three seeds) give $-$5.8\%, $-$6.7\% and $-$6.9\% against $-$7.8\% with all 30. The pattern does not carry over to IEEE-33/Caltech, where 5 days give $-$1.6\% against $-$1.8\% with 30 days; the 2-day figure ($-$4.4\%) is against a weaker re-tuned reference (cap 0.4) and is not comparable.
+
+\textit{Amortisation gap (foresight experiment).} Because the twin is differentiable, a trained policy can be refined by gradient steps on one day. We fine-tuned each of the ten policies for 20 Adam steps ($10^{-3}$) per test day on the twin rollout of that realised day and deployed it through the same QP with zero violations: the saving moved from $-$7.8\% to $-$10.5\% on IEEE-33/JPL, from $-$2.1\% to $-$2.5\% on IEEE-69/JPL, from $-$1.8\% to $-$4.3\% on IEEE-33/Caltech and from $-$5.8\% to $-$7.1\% on IEEE-69/Caltech, i.e.\ 0.42, 1.29, 2.54 and 2.75 points. Because it uses the realised day's arrivals and departures this is not a deployable controller; it shows that at least this much headroom exists, not how much a causal method could capture. Refining instead on the five most recent earlier days (ten seeds) did not materially improve on the unrefined policy: it changed the saving by at most 0.45 points and helped only on IEEE-69/Caltech ($-$6.0\% against $-$5.8\%), with $-$7.4\%, $-$2.0\% and $-$1.3\% against $-$7.8\%, $-$2.1\% and $-$1.8\% elsewhere, so the headroom is not recoverable from recent history.
+
+\subsection{Heuristics and Receding-Horizon Optimisation}\label{sec:res-mpc}
+We also compared the proposed policy with two online heuristics (ToU-greedy, OA-peak) and four MPC variants (horizons 1, 4, 16 and full) behind the same QP, all with zero AC violations (Table~\ref{tab:mpc}). The proposed policy achieves the lowest mean cost in all four worlds, beating the strongest non-learning comparator by $-$4.6\% on IEEE-33/JPL (vs.\ MPC-16), $-$1.4\% on IEEE-69/JPL (vs.\ ToU-greedy), and $-$5.6\% on IEEE-33/Caltech (vs.\ MPC-16), with day-bootstrap intervals excluding zero. On IEEE-69/Caltech, full-horizon MPC (replanning every four steps) recovers 4.5 of the 5.8 percentage points of gain, leaving a $-$1.4\% [$-$3.7, $+$0.8]\% difference that includes zero. Where the network does not bind (IEEE-33/Caltech), every MPC variant is dearer than the reference ($+$4.0\% to $+$11.2\%) because deferring energy without arrival forecasts increases unmet-energy penalties.
+
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Cost change against the reference (\%; ten seeds for the proposed policy, 20 test days, all behind the QP; MPC-$h$: horizon $h$, replanning every four steps).}\label{tab:mpc}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Case & ToU & OA & MPC-4 & MPC-16 & MPC-full & Prop.\\\midrule
+33/JPL & $-$0.7 & $+$4.3 & $-$1.9 & $-$3.4 & $-$2.8 & $-$7.8\\
+69/JPL & $-$0.7 & $+$3.8 & $+$2.3 & $+$0.5 & $+$0.2 & $-$2.1\\
+33/Caltech & $+$7.2 & $+$10.2 & $+$5.2 & $+$4.0 & $+$5.4 & $-$1.8\\
+69/Caltech & $-$1.4 & $+$2.5 & $+$0.1 & $-$3.3 & $-$4.5 & $-$5.8\\
+\bottomrule\end{tabular}\end{table}
+
+
+\subsection{Ablations and Local Restoration Geometry}\label{sec:res-abl}
+Fig.~\ref{fig:abl} isolates individual design choices across ten seeds. Raising residual authority from $\beta=0.5$ to $\beta=1$ allows throttling a full-rate reference to zero and improves IEEE-33/JPL from $-$4.99\% to $-$7.80\% (selected on a pilot configuration). Ray-scaling restoration matches Cimmino on IEEE-33 ($-$7.81\% vs.\ $-$7.80\%) but loses more than half of the gain on IEEE-69 ($-$0.90\% vs.\ $-$2.05\%). Dropping world-model margins costs roughly a quarter of the IEEE-69 gain ($-$1.53\% vs.\ $-$2.05\%), whereas analytic-base margins retain $-$1.99\%.
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.97\textwidth]{figs/fig_ablation.pdf}\caption{Ablations, ten seeds each: cost change against the reference with seed-level 95\% $t$ intervals; the dotted line marks the default. ``dead'' is the number of seeds whose policy never moved from the reference (zero training signal). The $\beta{=}0.5$ variant was not run on IEEE-69.}\label{fig:abl}\end{figure*}
+
+A local radial-gradient-observability audit of the restoration pipeline on violating slots of real JPL days gives the following picture. Pure ray scaling yields machine-zero radial observability (Proposition~\ref{prop:ray}), whereas one Cimmino step preserves a large radial component (0.51 and 0.68). After ten iterations plus the final ray-scaling certificate, however, the final scaling activates on 96\% (IEEE-33) and 99\% (IEEE-69) of violating slots, returning the \emph{median} radial observability to machine zero. Removing the final scaling restores median observability (0.07 and 0.09) yet yields $-$1.65\% vs.\ $-$2.05\% on IEEE-69, so local radial observability alone does not explain the cost gain.
+
+\subsection{Role of the Conformal Margin and Background-Load Error}\label{sec:res-cert}
+\emph{Nominal operation.} The archived controls compare deployment with and without a static conformal margin for random and seed-0 policies. Costs differ by at most 0.4\% and both variants record zero exact-AC violations on all four worlds. At nominal load, the zero-violation outcome is therefore attributable to the exact QP with LinDistFlow rows, and these controls do not isolate a nominal safety benefit of the margin.
+
+\emph{Background-load error.} We then scaled the true background load by $L\in\{1.25,1.5,1.75\}$ after calibration and training, leaving the twin, QP rows and margins unchanged (evaluation only, saved policies, three policies, 20 test days; Fig.~\ref{fig:robust}). In every run the reference rule is also deployed behind the exact QP, so the comparison with and without the margin isolates the margin alone. On IEEE-33/JPL there are no violations at $1.25\times$ with or without the margin; at $1.5\times$ the margin lowers the policy's exact-AC violation-step rate only slightly (3.93\%$\to$3.28\%) and the reference rule's from 3.88\% to 3.31\%; at $1.75\times$ violations are large (22.0\% without and 20.9\% with the margin for the policy; 21.9\% and 20.8\% for the reference). The conformal margin therefore offers limited protection against background-load error; on IEEE-33/Caltech the change is under one point. On IEEE-69 (three policies) the margin makes no measurable difference to the violation rate: 2.5\% at $1.5\times$ and 19.7\% at $1.75\times$ with and without it, on both sites, while the saving shrinks from $-$1.9\% to $-$0.1\% (JPL) and from $-$5.4\% to $-$3.0\% (Caltech) between $1.25\times$ and $1.75\times$. Charging nothing at all (background load only, no QP) violates on 3.1\% and 20.2\% of steps at $1.5\times$ and $1.75\times$ on both IEEE-33 sites, and on 2.5\% and 19.5\% on both IEEE-69 sites, so the load-error violations come from the background load and charging adds at most 0.8 points.
+
+\emph{Impedance mismatch.} Scaling the true feeder impedances by 1.3, 1.45 and 1.6 after calibration (the last with $1.1\times$ load; three policies, IEEE-33/JPL and IEEE-69/JPL) leaves the saving unchanged ($-$7.9\%, $-$7.9\%, $-$7.7\% and $-$2.1\%, $-$2.1\%, $-$2.0\%) but raises the policy's maximum violation-step rate to 0.08\%, 1.15\% and 13.5\% on IEEE-33/JPL and 0\%, 0.10\% and 10.0\% on IEEE-69/JPL, against 0.03\%, 0.94\%, 12.9\% and 0\%, 0.10\%, 10.0\% for the reference: like load error, impedance error is not absorbed by the margin.
+
+
+
+\subsection{Cross-Feeder Transfer}\label{sec:res-transfer}
+A policy trained on IEEE-33/JPL and deployed on IEEE-69/JPL with target-feeder calibration saves 1.7\% against the reference (vs.\ 2.1\% for a target-trained policy) with zero AC violations. This demonstrates useful transfer with target-side calibration, though not zero-shot deployment without recalibration.
+
+\subsection{Tariff Shift Without Retraining}\label{sec:res-tariff}
+We also evaluated the frozen policies under a different retail schedule (the SCE TOU-EV-4 file shipped with the artifact, applied to all years), with the reference rule, demand charge and unmet-energy penalty unchanged and no retraining (three policies, 20 test days). Over ten seeds (Fig.~\ref{fig:robust}) the policy stays cheaper on IEEE-33/JPL ($-$8.1\%), IEEE-69/Caltech ($-$5.1\%) and IEEE-69/JPL ($-$1.3\%) but is dearer on IEEE-33/Caltech ($+$6.4\%; worse on 15 of 20 days), still with zero AC violations, so transfer depends on the site. A deployed policy therefore has to be retrained or recalibrated when the tariff changes. Retraining with the full protocol (30 training days, ten seeds, reference re-tuned) on the TOU-EV-4 and CAISO real-time prices gives $-$11.5\% and $-$11.4\% on IEEE-33/JPL, $-$3.1\% and $-$2.4\% on IEEE-69/JPL, $-$2.8\% and $-$2.4\% on IEEE-33/Caltech, and $-$6.4\% and $-$6.5\% on IEEE-69/Caltech, all with zero violations and a negative day-level interval.
+
+
+
+\subsection{Robustness Under Departure-Time Uncertainty}\label{sec:res-dep}
+In practice, charging hubs rely on user-supplied departure times that carry substantial error. Fig.~\ref{fig:dep} and Fig.~\ref{fig:robust} show the effect of 30- and 60-min zero-mean Gaussian dwell-time errors on controllers trained with true departures (all runs maintain 0.00\% exact-AC violations). As noise grows to 60~min, the residual policy's advantage over the reference narrows but remains negative in every configuration: $-$4.1\% on IEEE-33/JPL, $-$4.1\% on IEEE-69/Caltech, and $-$1.0\% on IEEE-69/JPL (day-level Wilcoxon $p=0.019$, $0.009$ and $0.011$ respectively on the primary draw; ranges $0.012$--$0.030$, $0.009$--$0.027$, and $0.001$--$0.064$ across three draws), while IEEE-33/Caltech ($-$0.8\%) remains inconclusive.
+
+\begin{figure}[!t]\centering\includegraphics[width=0.93\columnwidth]{figs/fig_departure_vs_mpc.pdf}\caption{Departure-time errors of 60 min: change in cost against the tuned reference for the proposed policy and the full-horizon MPC, mean over three error draws (seeds 777, 1777, 2777) on the original 20 test days. Full-horizon MPC (replanning every step; replanning every step) had no solver failures and no violating steps.}\label{fig:dep}\end{figure}
+
+
+
+By contrast, receding-horizon optimisation loses its advantage under departure noise because its multi-step plans defer charging based on corrupted deadlines. At 60-min error, MPC-16 becomes dearer than the reference in all four worlds ($+$0.1\% to $+$6.9\%). Across three error draws (Fig.~\ref{fig:dep}), full-horizon MPC replanning every step (0 solver failures, 0 AC violations) is dearer than the reference on IEEE-33/JPL ($+$0.43\%), IEEE-69/JPL ($+$1.17\%) and IEEE-33/Caltech ($+$8.39\%) and about level on IEEE-69/Caltech ($-$0.22\%; single draws range from $-$0.98\% to $+$8.73\% over all 12 runs), whereas the fixed residual policy stays below the reference in all four and is cheaper than full-horizon MPC by 1.8\% to 8.7\% of MPC cost in every draw (day-level paired intervals exclude zero in all 12 world--draw runs). Policies were not retrained here; see Fig.~\ref{fig:robust} for retraining.
+
+\textit{Training under noisy departures.} Retraining with 60-min believed-departure noise (full protocol, three noise draws; Fig.~\ref{fig:robust}) gives $-$6.1\% to $-$6.3\% on IEEE-33/JPL, $-$1.0\% to $-$1.2\% on IEEE-69/JPL, $-$2.1\% to $-$2.3\% on IEEE-33/Caltech and $-$4.3\% to $-$4.7\% on IEEE-69/Caltech, with zero violations. Against the clean-trained policies evaluated under the same noise ($-$4.1\%, $-$1.0\%, $-$0.8\%, $-$4.1\%), noise-aware training therefore helps on IEEE-33 (by about 2 and 1.4 points) and is neutral on IEEE-69/JPL.
+
+\subsection{Robustness Map}\label{sec:res-map}
+Fig.~\ref{fig:robust} collects the stresses we applied. Frozen policies keep a non-positive saving under the load, second-batch and 60-minute departure-error tests on all four worlds, and under a new tariff on three of four; retraining under the new condition, with the full protocol on all four worlds, recovers a negative saving everywhere. Data-size and 0.5~\$/kWh results are from short IEEE-33 runs only.
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.93\textwidth]{figs/fig_robust_map.pdf}\caption{Robustness map: cost change of the learned policy against the reference rule (\%; negative = cheaper), all behind the QP, 20 test days. Frozen: saved main-study policies under the stress; the load rows give the exact-AC violation-step rate (\%) in parentheses, all other rows have zero violations; the 60-min row is the primary draw (seed 777). Full retrain: 30 training days, ten seeds, reference re-tuned; pairs are $\lambda_u=1/4$, ranges are the three noise draws. Short retrain: IEEE-33 only, 10 training days or fewer, two seeds. Cell colour is the plotted value (mean of two values or of a range; the 5-day value for the 33/Caltech data-size row). $^{\dagger}$ vs.\ a weaker re-tuned reference; --- = not run.}\label{fig:robust}\end{figure*}
+
+%% =====================================================================
+\section{Twin Fidelity Check}\label{sec:components}
+For identical random actions, the differentiable twin and the reference simulator agree to a maximum relative episode-cost error of $3.5\times10^{-16}$ on ten synthetic days and $2.4\times10^{-16}$ (JPL) and $2.0\times10^{-16}$ (Caltech) on ten real days, and autograd matches central finite differences to a median relative error of $3\times10^{-7}$ on the synthetic days (script \texttt{diff\_env\_poc.py}).
+
+%% =====================================================================
+\section{Discussion and Limitations}\label{sec:disc}
+\textit{Where residual pathwise learning adds value.} The exact QP, not the policy, supplies safety: behind it the reference, POCS, TD3, Lagrangian, MPC and the proposed policy all record zero violations, whereas the reference rule alone violates limits on up to 14\% of steps. What learning adds is a modest cost saving at no safety cost, obtained mainly by serving more energy and, on IEEE-33/JPL, shaving the site peak (Fig.~\ref{fig:mech}); it beats model-free TD3 and POCS clearly, ties the best tuned Lagrangian on three worlds, and keeps a saving under departure-time error where receding-horizon plans lose their advantage.
+
+\textit{Bounded claims and design lessons.} Five explicit boundaries qualify these findings: (i) \textit{Constrained RL:} after multiplicity adjustment, the best post-hoc fixed-penalty Lagrangian ($\lambda=0.3$) is statistically tied with our method on both IEEE-33 cases and on IEEE-69/Caltech; (ii) \textit{Restoration attribution:} local radial observability alone does not explain the Cimmino gain; (iii) \textit{Billing dependence:} 58--132\% of random-split savings come from the unmet-energy penalty at $\lambda_u=2$~\$/kWh; (iv) \textit{Tariff dependence:} the policies are trained for one tariff and lose their advantage on IEEE-33/Caltech (and shrink on IEEE-69/JPL) under another tariff file without retraining; and (v) \textit{Margin attribution:} nominal zero-violation operation holds with and without the conformal margin and, under background-load error of $1.5\times$ or more, violations persist with little difference between the two.
+
+\textit{Scope.} Feeders are balanced and single-phase, data-efficiency and the $\lambda_u=0.5$ test used short IEEE-33 training (10 days or fewer, two seeds), and exact differentiable QP layers (\texttt{cvxpylayers}) and PI-TD3 are left for future benchmarking.
+
+%% =====================================================================
+\section{Conclusion}
+Behind an exact QP, a residual policy trained through a differentiable feeder twin delivers safety from the projection and a modest, measurable saving from learning. Across two radial feeders and two real ACN-Data sites it records zero exact-AC violations and lowers random-split cost by 1.8--7.8\% against a violation-free reference (1.3--7.2\% on 40 further days; the IEEE-33/Caltech interval includes zero), mainly by recovering unmet energy and shaving demand peaks rather than by exploiting prices; the gain grows with the price placed on service. It clearly outperforms model-free TD3 and POCS but is statistically tied with a tuned Lagrangian on three of four worlds, stays cheaper than the reference, and than full-horizon MPC, under 60-minute departure errors, and should be retrained when the tariff changes. The conformal margin does not drive nominal safety and gives limited protection against load error. The data-efficiency and $\lambda_u=0.5$ results come from short IEEE-33 training and need confirmation on all four worlds.
+
+\textit{Reproducibility.} Code, stored results, a SHA-256 manifest, and table-regeneration commands (\texttt{REPRODUCE.md}) accompany this manuscript with pinned dependencies and unit tests.
+
+%% =====================================================================
+\appendix
+\section{Proofs}\label{app:proofs}
+\textit{Proposition~\ref{prop:ray}.} In a neighbourhood of $p$ the minimising row $i^\star$ is unchanged and $\xi(cp)=h_{i^\star}/(c(Gp)_{i^\star})=\xi(p)/c$. Hence $\tilde p(cp)=\xi(cp)\,cp=\xi(p)p=\tilde p(p)$. Differentiating in $c$ at $c=1$ gives $(\partial\tilde p/\partial p)\,p=0$, and the chain rule yields $\nabla_p\mathcal L(\tilde p(p))^\top p=0$.
+
+\textit{Proposition~\ref{prop:cim}.} Each $P_i=g_ig_i^\top/\|g_i\|^2$ is an orthogonal projector, so $A=\frac{1}{m}\sum_{i\in V}P_i$ is symmetric positive semidefinite with $\|A\|_2\le 1$, placing the eigenvalues of $J=I-\omega A$ in $[1-\omega,1]$. At $\omega=1$, $J$ is singular iff $A$ has eigenvalue $1$, i.e., some unit vector $u$ satisfies $P_iu=u$ for all $i\in V$, requiring $u\parallel g_i$ for every $i$. For parallel rows, $\sum_{i\in V}P_i=mP$, so $J_{\rm sum}=I-\omega mP$ has eigenvalue $1-\omega m$ along the common normal.
+
+\textit{Proposition~\ref{prop:clip}.} $\partial u/\partial\delta=\beta\,\mathbf 1[u_{\rm base}+\beta\delta\in(0,1)]$ equals $0$ at $\delta=0$ whenever $u_{\rm base}\in\{0,1\}$, and the chain rule propagates the zero gradient through every downstream operator.
+
+%% =====================================================================
+\begin{thebibliography}{99}
+\bibitem{wan} Z.~Wan, H.~Li, H.~He, and D.~Prokhorov, ``Model-free real-time EV charging scheduling based on deep reinforcement learning,'' \emph{IEEE Trans. Smart Grid}, vol.~10, no.~5, pp.~5246--5257, Sep. 2019.
+\bibitem{li} H.~Li, Z.~Wan, and H.~He, ``Constrained EV charging scheduling based on safe deep reinforcement learning,'' \emph{IEEE Trans. Smart Grid}, vol.~11, no.~3, pp.~2427--2439, 2020.
+\bibitem{achiam} J.~Achiam, D.~Held, A.~Tamar, and P.~Abbeel, ``Constrained policy optimization,'' in \emph{Proc. ICML}, 2017.
+\bibitem{dalal} G.~Dalal, K.~Dvijotham, M.~Vecerik, T.~Hester, C.~Paduraru, and Y.~Tassa, ``Safe exploration in continuous action spaces,'' arXiv:1801.08757, 2018.
+\bibitem{optnet} B.~Amos and J.~Z. Kolter, ``OptNet: Differentiable optimization as a layer in neural networks,'' in \emph{Proc. ICML}, 2017.
+\bibitem{suh} H.~J.~T. Suh, M.~Simchowitz, K.~Zhang, and R.~Tedrake, ``Do differentiable simulators give better policy gradients?'' in \emph{Proc. ICML}, 2022.
+\bibitem{metz} L.~Metz, C.~D. Freeman, S.~S. Schoenholz, and T.~Kachman, ``Gradients are not all you need,'' arXiv:2111.05803, 2021.
+\bibitem{baranwu} M.~E. Baran and F.~F. Wu, ``Network reconfiguration in distribution systems for loss reduction and load balancing,'' \emph{IEEE Trans. Power Del.}, vol.~4, no.~2, 1989.
+\bibitem{farivar} M.~Farivar and S.~H. Low, ``Branch flow model: Relaxations and convexification,'' \emph{IEEE Trans. Power Syst.}, vol.~28, no.~3, 2013.
+\bibitem{cimmino} G.~Cimmino, ``Calcolo approssimato per le soluzioni dei sistemi di equazioni lineari,'' \emph{La Ricerca Scientifica}, vol.~9, no.~2, 1938.
+\bibitem{censor} Y.~Censor, T.~Elfving, G.~T. Herman, and T.~Nikazad, ``On diagonally relaxed orthogonal projection methods,'' \emph{SIAM J. Sci. Comput.}, vol.~30, no.~1, 2008.
+\bibitem{baranwucap} M.~E. Baran and F.~F. Wu, ``Optimal capacitor placement on radial distribution systems,'' \emph{IEEE Trans. Power Del.}, vol.~4, no.~1, pp.~725--734, Jan. 1989.
+\bibitem{cvxpylayers} A.~Agrawal, B.~Amos, S.~Barratt, S.~Boyd, S.~Diamond, and J.~Z. Kolter, ``Differentiable convex optimization layers,'' in \emph{Proc. NeurIPS}, 2019.
+\bibitem{vovk} V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random World}. New York, NY, USA: Springer, 2005.
+\bibitem{lei} J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman, ``Distribution-free predictive inference for regression,'' \emph{J. Amer. Statist. Assoc.}, vol.~113, no.~523, 2018.
+\bibitem{angelopoulos} A.~N. Angelopoulos and S.~Bates, ``Conformal prediction: A gentle introduction,'' \emph{Found. Trends Mach. Learn.}, vol.~16, no.~4, 2023.
+\bibitem{aci} I.~Gibbs and E.~J. Cand\`es, ``Adaptive conformal inference under distribution shift,'' in \emph{Proc. NeurIPS}, 2021.
+\bibitem{heess} N.~Heess, G.~Wayne, D.~Silver, T.~Lillicrap, T.~Erez, and Y.~Tassa, ``Learning continuous control policies by stochastic value gradients,'' in \emph{Proc. NeurIPS}, 2015.
+\bibitem{shac} J.~Xu, V.~Makoviychuk, Y.~Narang, F.~Ramos, W.~Matusik, A.~Garg, and M.~Macklin, ``Accelerated policy learning with parallel differentiable simulation,'' in \emph{Proc. ICLR}, 2022.
+\bibitem{acn} Z.~J. Lee, T.~Li, and S.~H. Low, ``ACN-Data: Analysis and applications of an open EV charging dataset,'' in \emph{Proc. ACM e-Energy}, 2019.
+\bibitem{pitd3} S.~Orfanoudakis, F.~A. Oliehoek, P.~Palensky, and P.~P. Vergara, ``Physics-informed reinforcement learning for large-scale EV smart charging considering distribution network voltage constraints,'' \emph{Applied Energy}, vol.~421, Art. no. 128224, 2026, doi: 10.1016/j.apenergy.2026.128224.
+\bibitem{johannink} T.~Johannink \emph{et al.}, ``Residual reinforcement learning for robot control,'' in \emph{Proc. IEEE ICRA}, 2019.
+\bibitem{silverres} T.~Silver, K.~Allen, J.~Tenenbaum, and L.~Kaelbling, ``Residual policy learning,'' arXiv:1812.06298, 2018.
+\bibitem{td3} S.~Fujimoto, H.~van Hoof, and D.~Meger, ``Addressing function approximation error in actor-critic methods,'' in \emph{Proc. ICML}, 2018.
+\bibitem{ng} A.~Y. Ng, D.~Harada, and S.~Russell, ``Policy invariance under reward transformations: Theory and application to reward shaping,'' in \emph{Proc. ICML}, 1999.
+\bibitem{henderson} P.~Henderson, R.~Islam, P.~Bachman, J.~Pineau, D.~Precup, and D.~Meger, ``Deep reinforcement learning that matters,'' in \emph{Proc. AAAI}, 2018.
+\bibitem{agarwal} R.~Agarwal, M.~Schwarzer, P.~S. Castro, A.~Courville, and M.~G. Bellemare, ``Deep reinforcement learning at the edge of the statistical precipice,'' in \emph{Proc. NeurIPS}, 2021.
+\bibitem{acn_framework} Z.~J. Lee, G.~Lee, T.~Lee, C.~Jin, R.~Lee, Z.~Low, D.~Chang, C.~Ortega, and S.~H. Low, ``Adaptive charging networks: A framework for smart electric vehicle charging,'' \emph{IEEE Trans. Smart Grid}, vol.~12, no.~5, pp.~4339--4350, Sep. 2021.
+\bibitem{dehoog} J.~de Hoog, T.~Alpcan, M.~Brazil, D.~A. Thomas, and I.~Mareels, ``Optimal charging of electric vehicles taking distribution network constraints into account,'' \emph{IEEE Trans. Power Syst.}, vol.~30, no.~1, pp.~365--375, Jan. 2015.
+\bibitem{shi_mpc} Y.~Shi, H.~D. Tuan, A.~V. Savkin, T.~Q. Duong, and H.~V. Poor, ``Model predictive control for smart grids with multiple electric-vehicle charging stations,'' \emph{IEEE Trans. Smart Grid}, vol.~10, no.~2, pp.~2127--2136, Mar. 2019.
+\bibitem{su} T.~Su, T.~Wu, J.~Zhao, A.~Scaglione, and L.~Xie, ``A review of safe reinforcement learning methods for modern power systems,'' \textit{Proc. IEEE}, 2025, arXiv:2407.00304.
+
+\bibitem{fan} J.~Fan, A.~Liebman, and H.~Wang, ``Safety-aware reinforcement learning for electric vehicle charging station management in distribution network,'' arXiv:2403.13236, 2024.
+
+\bibitem{gupta_mpc} R.~K. Gupta, S.~Fahmy, M.~Chevron, E.~Figini, and M.~Paolone, ``Grid-aware scheduling and control of electric vehicle charging stations for dispatching active distribution networks. Part-II: Intra-day and experimental validation,'' arXiv:2404.12870, 2024.
+\end{thebibliography}
+
+\end{document}

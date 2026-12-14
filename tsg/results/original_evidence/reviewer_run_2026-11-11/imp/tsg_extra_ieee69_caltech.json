@@ -1,0 +1,88 @@
+{
+ "world": "ieee69_caltech",
+ "extra_days": [
+  "2018-04-27",
+  "2018-05-23",
+  "2018-06-20",
+  "2018-07-17",
+  "2018-08-15",
+  "2018-09-11",
+  "2018-10-08",
+  "2018-11-05",
+  "2018-12-03",
+  "2018-12-31",
+  "2019-01-25",
+  "2019-02-22",
+  "2019-03-22",
+  "2019-04-18",
+  "2019-05-16",
+  "2019-06-12",
+  "2019-07-11",
+  "2019-08-07",
+  "2019-09-03",
+  "2019-10-01",
+  "2019-10-29",
+  "2019-11-26",
+  "2019-12-23",
+  "2020-01-20",
+  "2020-02-18",
+  "2020-03-16",
+  "2020-05-13",
+  "2020-06-26",
+  "2020-07-27",
+  "2020-12-08",
+  "2021-01-05",
+  "2021-02-02",
+  "2021-03-02",
+  "2021-03-30",
+  "2021-04-26",
+  "2021-05-21",
+  "2021-06-21",
+  "2021-07-16",
+  "2021-08-13",
+  "2021-09-09"
+ ],
+ "n_excluded_days": 74,
+ "original_test_days": {
+  "n_days": 20,
+  "ref_cost_mean": 472.6716832485951,
+  "learned_cost_mean": 445.3621042955704,
+  "rel_change_pct": -5.777705735475929,
+  "day_bootstrap_95_pct": [
+   -8.58151745008404,
+   -3.3555967372721
+  ],
+  "seed_rel_change_pct_min_max": [
+   -6.079209008472335,
+   -5.578498641759885
+  ],
+  "days_better": 16,
+  "days_worse": 4,
+  "served_ref": 0.7197403037192429,
+  "served_learned": 0.7392048011392985,
+  "viol_rate_ref": 0.0,
+  "viol_rate_learned": 0.0
+ },
+ "extra_held_out_days": {
+  "n_days": 40,
+  "ref_cost_mean": 487.69292254359306,
+  "learned_cost_mean": 464.7129651227622,
+  "rel_change_pct": -4.711972710405027,
+  "day_bootstrap_95_pct": [
+   -5.806410517308871,
+   -3.67798954790833
+  ],
+  "seed_rel_change_pct_min_max": [
+   -5.0415668786861945,
+   -4.1569791737910755
+  ],
+  "days_better": 33,
+  "days_worse": 7,
+  "served_ref": 0.7255618612307254,
+  "served_learned": 0.7357371977671556,
+  "viol_rate_ref": 0.0,
+  "viol_rate_learned": 0.0
+ },
+ "notes": "QP + static conformal margin deployment, no ACI; sanity check: original-days reference cost should match the archived JSON 'reference.mean'. Extra days are disjoint from train/test/calibration/world-model days. Evaluation only.",
+ "elapsed_s": 1179
+}

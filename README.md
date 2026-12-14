@@ -1,3 +1,5 @@
+> **Looking for the IEEE Transactions on Smart Grid paper code?** It lives in [`tsg/`](tsg/) (residual EV-charging policy behind an exact QP safety layer; code, saved policies, results, paper source). The rest of this repository is the earlier federated V2G project.
+
 # Physics-Informed Federated Safe RL for V2G Coordination
 
 A working implementation of the Differentiable Residual-Dyna architecture

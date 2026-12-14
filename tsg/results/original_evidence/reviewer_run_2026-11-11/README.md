@@ -1,0 +1,1 @@
+Raw results (JSON, logs) of the 20-job improvement run of 10-11 Nov 2026, plus its text report (RUN_REPORT_as_received.txt). All numbers used in the papers were re-derived from these files; see ../../AUDIT_REPORT.md section 5.

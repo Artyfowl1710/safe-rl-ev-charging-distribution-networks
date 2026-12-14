@@ -1,0 +1,9 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Random-split saving by billing term, learned minus reference, in \$/episode (20 test days; seeds averaged per case -- IEEE-33/JPL: 10, IEEE-69/JPL: 10, IEEE-33/Caltech: 10, IEEE-69/Caltech: 10; negative = cheaper). Last column: unmet energy in kWh/episode (reference $\to$ learned).}\label{tab:billing}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Case & Energy & Demand & Unmet & Total & Unmet kWh\\\midrule
+IEEE-33/JPL & $+$18.2 & $-$43.0 & $-$34.2 & $-$59.0 & 115 $\to$ 98\\
+IEEE-69/JPL & $+$9.5 & $-$1.7 & $-$32.3 & $-$24.5 & 433 $\to$ 417\\
+IEEE-33/Caltech & $-$5.6 & $+$5.9 & $-$7.1 & $-$6.8 & 82 $\to$ 79\\
+IEEE-69/Caltech & $+$1.8 & $-$3.9 & $-$25.2 & $-$27.3 & 141 $\to$ 128\\
+\bottomrule\end{tabular}\end{table}

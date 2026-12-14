@@ -1,0 +1,88 @@
+{
+ "world": "ieee69_jpl",
+ "extra_days": [
+  "2018-09-07",
+  "2018-10-03",
+  "2018-10-29",
+  "2018-11-21",
+  "2018-12-18",
+  "2019-01-10",
+  "2019-02-05",
+  "2019-03-01",
+  "2019-03-27",
+  "2019-04-22",
+  "2019-05-16",
+  "2019-06-11",
+  "2019-07-08",
+  "2019-07-31",
+  "2019-08-26",
+  "2019-09-18",
+  "2019-10-15",
+  "2019-11-08",
+  "2019-12-03",
+  "2019-12-30",
+  "2020-01-24",
+  "2020-02-19",
+  "2020-03-13",
+  "2020-04-08",
+  "2020-05-05",
+  "2020-05-29",
+  "2020-06-24",
+  "2020-07-17",
+  "2020-11-30",
+  "2020-12-24",
+  "2021-01-20",
+  "2021-02-16",
+  "2021-03-12",
+  "2021-04-07",
+  "2021-05-03",
+  "2021-05-26",
+  "2021-06-22",
+  "2021-07-15",
+  "2021-08-16",
+  "2021-09-09"
+ ],
+ "n_excluded_days": 74,
+ "original_test_days": {
+  "n_days": 20,
+  "ref_cost_mean": 1194.1174102173184,
+  "learned_cost_mean": 1169.601922486612,
+  "rel_change_pct": -2.0530215472065483,
+  "day_bootstrap_95_pct": [
+   -3.2684057258963337,
+   -1.2885220788476366
+  ],
+  "seed_rel_change_pct_min_max": [
+   -2.187978321485365,
+   -1.9636186187104139
+  ],
+  "days_better": 19,
+  "days_worse": 1,
+  "served_ref": 0.6977598500064588,
+  "served_learned": 0.7152692664933543,
+  "viol_rate_ref": 0.0,
+  "viol_rate_learned": 0.0
+ },
+ "extra_held_out_days": {
+  "n_days": 40,
+  "ref_cost_mean": 1306.8797914468264,
+  "learned_cost_mean": 1279.8457457761056,
+  "rel_change_pct": -2.0685946670574706,
+  "day_bootstrap_95_pct": [
+   -2.8271498077153288,
+   -1.5174810224544737
+  ],
+  "seed_rel_change_pct_min_max": [
+   -2.2493408168837323,
+   -1.9463182626824553
+  ],
+  "days_better": 38,
+  "days_worse": 2,
+  "served_ref": 0.6814656375278296,
+  "served_learned": 0.6923193513205432,
+  "viol_rate_ref": 0.0,
+  "viol_rate_learned": 0.0
+ },
+ "notes": "QP + static conformal margin deployment, no ACI; sanity check: original-days reference cost should match the archived JSON 'reference.mean'. Extra days are disjoint from train/test/calibration/world-model days. Evaluation only.",
+ "elapsed_s": 1497
+}

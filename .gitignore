@@ -50,3 +50,7 @@ data/*_local_sessions.csv
 *.synctex.gz
 *.toc
 
+
+# TSG manuscript: curated results are tracked
+!tsg/results/
+!tsg/results/**

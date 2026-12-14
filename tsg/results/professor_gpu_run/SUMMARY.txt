@@ -1,0 +1,105 @@
+== 1. Extended fixed-penalty Lagrangian grid (then exact QP) vs the proposed residual policy ==
+world | lambda | n seeds | Lagrangian cost | proposed cost | proposed vs Lagrangian % [95% day-level CI]
+ieee33_caltech | fixed0.0 | 3 | 381.0 | 379.5 | -0.40% [-1.60, +0.77]
+ieee33_caltech | fixed0.03 | 3 | 381.0 | 379.5 | -0.40% [-1.60, +0.77]
+ieee33_caltech | fixed0.1 | 3 | 381.0 | 379.5 | -0.40% [-1.60, +0.77]
+ieee33_caltech | fixed0.3 | 3 | 381.0 | 379.5 | -0.40% [-1.60, +0.77]
+ieee33_jpl | fixed0.0 | 3 | 700.0 | 696.8 | -0.45% [-1.86, +0.85]
+ieee33_jpl | fixed0.03 | 3 | 699.6 | 696.8 | -0.39% [-1.65, +0.77]
+ieee33_jpl | fixed0.1 | 3 | 698.7 | 696.8 | -0.26% [-1.53, +0.89]
+ieee33_jpl | fixed0.3 | 3 | 697.6 | 696.8 | -0.11% [-0.97, +0.70]
+ieee69_caltech | fixed0.0 | 3 | 451.3 | 445.4 | -1.32% [-2.12, -0.48]
+ieee69_caltech | fixed0.03 | 3 | 451.6 | 445.4 | -1.37% [-2.31, -0.39]
+ieee69_caltech | fixed0.1 | 3 | 453.2 | 445.4 | -1.72% [-2.71, -0.66]
+ieee69_caltech | fixed0.3 | 3 | 452.3 | 445.4 | -1.54% [-2.59, -0.35]
+ieee69_jpl | fixed0.0 | 3 | 1181.9 | 1169.6 | -1.04% [-1.40, -0.67]
+ieee69_jpl | fixed0.03 | 3 | 1181.1 | 1169.6 | -0.97% [-1.30, -0.64]
+ieee69_jpl | fixed0.1 | 3 | 1178.8 | 1169.6 | -0.78% [-1.03, -0.53]
+ieee69_jpl | fixed0.3 | 3 | 1175.8 | 1169.6 | -0.53% [-0.76, -0.32]
+
+== 2. Policy trained on noisy believed departures (retrained) ==
+world | train/eval sigma (15-min steps) | draw seed | ref cost | policy cost | vs ref % | seeds | violation rate (max over seeds)
+ieee33_caltech_t4_d1777 | 4.0/4.0 | 1777 | 389.7 | 381.3 | -2.17% | 10 | 0.00%
+ieee33_caltech_t4_d2777 | 4.0/4.0 | 2777 | 389.6 | 380.7 | -2.27% | 10 | 0.00%
+ieee33_caltech_t4_d777 | 4.0/4.0 | 777 | 388.3 | 380.1 | -2.13% | 10 | 0.00%
+ieee33_jpl_t4_d1777 | 4.0/4.0 | 1777 | 758.0 | 711.5 | -6.13% | 10 | 0.00%
+ieee33_jpl_t4_d2777 | 4.0/4.0 | 2777 | 757.0 | 709.3 | -6.30% | 10 | 0.00%
+ieee33_jpl_t4_d777 | 4.0/4.0 | 777 | 757.1 | 710.4 | -6.17% | 10 | 0.00%
+ieee69_caltech_t4_d1777 | 4.0/4.0 | 1777 | 475.7 | 455.4 | -4.27% | 10 | 0.00%
+ieee69_caltech_t4_d2777 | 4.0/4.0 | 2777 | 475.6 | 453.6 | -4.62% | 10 | 0.00%
+ieee69_caltech_t4_d777 | 4.0/4.0 | 777 | 475.9 | 453.5 | -4.72% | 10 | 0.00%
+ieee69_jpl_t4_d1777 | 4.0/4.0 | 1777 | 1198.0 | 1183.3 | -1.23% | 10 | 0.00%
+ieee69_jpl_t4_d2777 | 4.0/4.0 | 2777 | 1198.0 | 1185.5 | -1.05% | 10 | 0.00%
+ieee69_jpl_t4_d777 | 4.0/4.0 | 777 | 1197.7 | 1183.4 | -1.19% | 10 | 0.00%
+
+== 3. Unserved-energy price c_unmet (policy retrained at each price; reference retuned) ==
+world | c_unmet | ref cost | policy cost | vs ref % | served frac policy | served frac ref | violation rate
+ieee33_caltech_c1.0 | 1.0 | 304.2 | 299.8 | -1.42% | 80.8 | 80.8 | 0.00%
+ieee33_caltech_c4.0 | 4.0 | 550.6 | 531.5 | -3.48% | 81.4 | 80.8 | 0.00%
+ieee33_jpl_c1.0 | 1.0 | 640.6 | 600.3 | -6.28% | 91.8 | 92.0 | 0.00%
+ieee33_jpl_c4.0 | 4.0 | 986.3 | 895.8 | -9.17% | 92.5 | 92.0 | 0.00%
+ieee69_caltech_c1.0 | 1.0 | 321.5 | 315.2 | -1.94% | 74.9 | 73.2 | 0.00%
+ieee69_caltech_c4.0 | 4.0 | 754.1 | 701.1 | -7.03% | 74.0 | 72.0 | 0.00%
+ieee69_jpl_c1.0 | 1.0 | 760.8 | 752.4 | -1.10% | 71.4 | 69.8 | 0.00%
+ieee69_jpl_c4.0 | 4.0 | 2060.7 | 2004.3 | -2.74% | 71.5 | 69.8 | 0.00%
+
+== 4. Retraining on another retail tariff (reference retuned on that tariff) ==
+world | tariff | ref cost | policy cost | vs ref % | days better | violation rate (max) | demand-charge change | energy-charge change
+ieee33_caltech_caiso_rtp | caiso_rtp | 316.5 | 308.8 | -2.41% | 16/20 | 0.0000 | +0.8 | +0.1
+ieee33_caltech_tariff_csv | tariff_csv | 297.9 | 289.5 | -2.82% | 15/20 | 0.0000 | +0.4 | +1.6
+ieee33_jpl_caiso_rtp | caiso_rtp | 624.0 | 552.7 | -11.42% | 20/20 | 0.0000 | -49.6 | +3.3
+ieee33_jpl_tariff_csv | tariff_csv | 572.7 | 507.0 | -11.46% | 20/20 | 0.0000 | -44.0 | +9.1
+ieee69_caltech_caiso_rtp | caiso_rtp | 408.3 | 381.9 | -6.47% | 17/20 | 0.0000 | -5.4 | +1.3
+ieee69_caltech_tariff_csv | tariff_csv | 391.5 | 366.5 | -6.38% | 15/20 | 0.0000 | -5.5 | +1.6
+ieee69_jpl_caiso_rtp | caiso_rtp | 1085.9 | 1060.1 | -2.38% | 19/20 | 0.0000 | -2.1 | +2.6
+ieee69_jpl_tariff_csv | tariff_csv | 1051.5 | 1018.6 | -3.13% | 19/20 | 0.0000 | -1.9 | +2.5
+
+== 5. Per-day refinement of saved policies through the twin: self = FORESIGHT bound (realised day), recent = causal (5 earlier days) ==
+world | mode | ref cost | refined policy cost | vs ref % | violation rate (max)
+ieee33_caltech_recent | recent | 386.3 | 381.3 | -1.30% | 0.0000
+ieee33_caltech_self | self | 386.3 | 369.7 | -4.30% | 0.0000
+ieee33_jpl_recent | recent | 755.8 | 699.6 | -7.44% | 0.0000
+ieee33_jpl_self | self | 755.8 | 676.1 | -10.55% | 0.0000
+ieee69_caltech_recent | recent | 472.7 | 444.2 | -6.03% | 0.0000
+ieee69_caltech_self | self | 472.7 | 439.3 | -7.07% | 0.0000
+ieee69_jpl_recent | recent | 1194.1 | 1170.1 | -2.01% | 0.0000
+ieee69_jpl_self | self | 1194.1 | 1164.5 | -2.48% | 0.0000
+
+== 6. Re-runs of contaminated / missing CPU results (eval-only on saved policies) ==
+file | reference rule | ref cost | policy cost | vs ref % | violation-step rate policy / reference
+extra2_ieee33_caltech INCOMPLETE or non-pathwise file (extra2: see file)
+extra2_ieee33_jpl INCOMPLETE or non-pathwise file (extra2: see file)
+extra2_ieee69_caltech INCOMPLETE or non-pathwise file (extra2: see file)
+extra2_ieee69_jpl INCOMPLETE or non-pathwise file (extra2: see file)
+ls_ieee33_caltech_none_1.25 | edf_cap_0.6 | 386.5 | 379.6 | -1.78% | 0.00% / 0.00%
+ls_ieee33_caltech_none_1.5 | edf_cap_0.6 | 395.7 | 390.5 | -1.32% | 3.18% / 3.20%
+ls_ieee33_caltech_none_1.75 | edf_cap_0.6 | 519.2 | 510.5 | -1.66% | 20.76% / 20.76%
+ls_ieee33_caltech_residual_1.25 | edf_cap_0.6 | 386.5 | 379.6 | -1.78% | 0.00% / 0.00%
+ls_ieee33_caltech_residual_1.5 | edf_cap_0.6 | 396.8 | 391.5 | -1.34% | 3.12% / 3.12%
+ls_ieee33_caltech_residual_1.75 | edf_cap_0.6 | 526.0 | 517.5 | -1.61% | 20.29% / 20.26%
+ls_ieee33_jpl_none_1.25 | safe_uncontrolled | 818.6 | 762.6 | -6.85% | 0.00% / 0.00%
+ls_ieee33_jpl_none_1.5 | safe_uncontrolled | 969.6 | 938.3 | -3.23% | 3.93% / 3.88%
+ls_ieee33_jpl_none_1.75 | safe_uncontrolled | 1396.7 | 1395.4 | -0.09% | 22.00% / 21.93%
+ls_ieee33_jpl_residual_1.25 | safe_uncontrolled | 820.9 | 765.3 | -6.77% | 0.00% / 0.00%
+ls_ieee33_jpl_residual_1.5 | safe_uncontrolled | 992.6 | 963.9 | -2.90% | 3.28% / 3.31%
+ls_ieee33_jpl_residual_1.75 | safe_uncontrolled | 1454.2 | 1454.6 | +0.03% | 20.93% / 20.76%
+ls_ieee69_caltech_none_1.25 | safe_uncontrolled | 482.0 | 455.8 | -5.45% | 0.00% / 0.00%
+ls_ieee69_caltech_none_1.5 | safe_uncontrolled | 504.5 | 479.8 | -4.90% | 2.50% / 2.50%
+ls_ieee69_caltech_none_1.75 | safe_uncontrolled | 622.8 | 603.0 | -3.19% | 19.66% / 19.66%
+ls_ieee69_caltech_residual_1.25 | safe_uncontrolled | 483.6 | 457.5 | -5.39% | 0.00% / 0.00%
+ls_ieee69_caltech_residual_1.5 | safe_uncontrolled | 508.7 | 484.2 | -4.82% | 2.50% / 2.50%
+ls_ieee69_caltech_residual_1.75 | safe_uncontrolled | 633.7 | 614.9 | -2.96% | 19.66% / 19.66%
+ls_ieee69_jpl_none_1.25 | safe_uncontrolled | 1226.7 | 1203.7 | -1.88% | 0.00% / 0.00%
+ls_ieee69_jpl_none_1.5 | safe_uncontrolled | 1308.6 | 1291.0 | -1.34% | 2.55% / 2.55%
+ls_ieee69_jpl_none_1.75 | safe_uncontrolled | 1611.0 | 1607.9 | -0.19% | 19.69% / 19.69%
+ls_ieee69_jpl_residual_1.25 | safe_uncontrolled | 1230.4 | 1207.5 | -1.86% | 0.00% / 0.00%
+ls_ieee69_jpl_residual_1.5 | safe_uncontrolled | 1318.6 | 1301.6 | -1.29% | 2.50% / 2.50%
+ls_ieee69_jpl_residual_1.75 | safe_uncontrolled | 1634.7 | 1632.9 | -0.11% | 19.69% / 19.69%
+tariff_frozen_ieee33_caltech | edf_cap_0.6 | 297.9 | 316.9 | +6.39% | 0.00% / 0.00%
+tariff_frozen_ieee33_jpl | safe_uncontrolled | 572.7 | 526.1 | -8.13% | 0.00% / 0.00%
+tariff_frozen_ieee69_caltech | safe_uncontrolled | 391.5 | 371.5 | -5.11% | 0.00% / 0.00%
+tariff_frozen_ieee69_jpl | safe_uncontrolled | 1051.5 | 1037.3 | -1.35% | 0.00% / 0.00%
+terms_ieee33_caltech | edf_cap_0.6 | 386.3 | 379.5 | -1.76% | 0.00% / 0.00%
+terms_ieee33_jpl | safe_uncontrolled | 755.8 | 696.8 | -7.80% | 0.00% / 0.00%
+terms_ieee69_caltech | safe_uncontrolled | 472.7 | 445.4 | -5.78% | 0.00% / 0.00%
+terms_ieee69_jpl | safe_uncontrolled | 1194.1 | 1169.6 | -2.05% | 0.00% / 0.00%

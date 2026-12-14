@@ -1,0 +1,7 @@
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\caption{Held-out operating cost, random split (20 test days, 10 trained policy seeds). All intervals are 95\%. Negative change = learned policy cheaper than the violation-free reference. Seed-level intervals use one relative change per policy; day-paired and cluster-bootstrap intervals treat the 20 shared test days as the replicates (seeds share them, so the day-level $p$ is not an independent-replication $p$). Zero exact-AC violations in every run. Prices: SCE time-of-use stand-in schedule demand charge 1.5~USD/kW of episode peak, stress regime (2$\times$ EV load, hub capacity at two thirds of the site rating).}\label{tab:main}
+\begin{tabular}{@{}lccccccc@{}}\toprule Case & Ref. (\$/episode) & Learned & Change [seed CI] & Paired day CI & Better/worse & Cluster CI & Wilcoxon $p$ \\\midrule
+IEEE-33 / JPL & 755.8 & 696.8 & -7.80\% [$-$8.11, $-$7.49] & [$-$10.36, $-$5.13] & 18/2 & [$-$9.82, $-$5.95] & $<10^{-4}$ \\
+IEEE-69 / JPL & 1194.1 & 1169.6 & -2.05\% [$-$2.11, $-$1.99] & [$-$2.66, $-$1.45] & 19/1 & [$-$3.28, $-$1.27] & $<10^{-4}$ \\
+IEEE-33 / Caltech & 386.3 & 379.5 & -1.76\% [$-$1.85, $-$1.66] & [$-$3.77, $-$0.25] & 12/8 & [$-$3.52, $-$0.27] & 0.076 \\
+IEEE-69 / Caltech & 472.7 & 445.4 & -5.78\% [$-$5.90, $-$5.66] & [$-$8.32, $-$3.46] & 16/4 & [$-$8.57, $-$3.34] & $<10^{-4}$ \\
+\bottomrule\end{tabular}\end{table*}

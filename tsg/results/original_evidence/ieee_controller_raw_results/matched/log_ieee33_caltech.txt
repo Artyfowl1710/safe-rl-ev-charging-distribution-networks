@@ -1,0 +1,77 @@
+/home/rajesh/.local/lib/python3.9/site-packages/pandas/core/computation/expressions.py:21: UserWarning: Pandas requires version '2.8.4' or newer of 'numexpr' (version '2.8.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/home/rajesh/.local/lib/python3.9/site-packages/pandas/core/arrays/masked.py:61: UserWarning: Pandas requires version '1.3.6' or newer of 'bottleneck' (version '1.3.4' currently installed).
+  from pandas.core import (
+IEEE-33: 32 non-slack buses, 32 branches, S_base=1.0 MVA, V_base=12.66 kV, peak load=3715 kW | hubs (1-indexed buses): [18, 17, 16] | train/test/cal/wm days 30 20 8 16
+reference: edf_cap_0.6 | live reference rule: safe_edf_cap_0.6 | train cap costs {1.0: 389.4, 0.8: 372.3, 0.6: 370.5, 0.5: 398.0, 0.45: 422.2, 0.4: 453.3, 0.35: 496.8, 0.3: 547.9, 0.25: 606.0, 0.2: 669.2, 0.15: 735.3, 0.1: 814.5}
+[time] reference_tuning: 208.5s
+[time] collect_transitions: 13.1s
+[time] train_world_model: 5.5s
+margins {'mode': 'residual', 'tau_v': 0.00117, 'tau_s': 0.00199, 'cover_v_check': 1.0, 'cover_s_check': 0.9974}
+[time] extract_days: 44.5s
+reference live: 386.3 viol 0.0
+[time] reference_eval: 14.2s
+start policy (delta=0) under the deployed layer: 385.7
+seed0: train nan->nan (0s) | live QP 378.9 (viol 0.0) vs ref -1.93% days better 12/20
+seed1: train nan->nan (0s) | live QP 379.8 (viol 0.0) vs ref -1.69% days better 11/20
+seed2: train nan->nan (0s) | live QP 379.8 (viol 0.0) vs ref -1.68% days better 13/20
+seed3: train nan->nan (0s) | live QP 380.4 (viol 0.0) vs ref -1.52% days better 12/20
+seed4: train nan->nan (0s) | live QP 379.9 (viol 0.0) vs ref -1.65% days better 13/20
+seed5: train nan->nan (0s) | live QP 379.4 (viol 0.0) vs ref -1.78% days better 12/20
+seed6: train nan->nan (0s) | live QP 379.5 (viol 0.0) vs ref -1.76% days better 11/20
+seed7: train nan->nan (0s) | live QP 379.2 (viol 0.0) vs ref -1.84% days better 13/20
+seed8: train nan->nan (0s) | live QP 378.7 (viol 0.0) vs ref -1.98% days better 14/20
+seed9: train nan->nan (0s) | live QP 379.7 (viol 0.0) vs ref -1.73% days better 12/20
+summary: seed-level mean -1.76% (sd 0.14, 95% t-CI -1.85..-1.66) | seeds with no change: 0/10 | day-level paired CI (abs) [-14.577908247008098, -0.9688421515483187] p=0.0759
+  lagrangian fixed0.3_seed0: raw cost 383.7 viol-steps 0.0000 | +QP 383.7 (79.2s)
+  lagrangian fixed3.0_seed0: raw cost 383.7 viol-steps 0.0000 | +QP 383.7 (79.1s)
+  lagrangian fixed30.0_seed0: raw cost 383.7 viol-steps 0.0000 | +QP 383.7 (79.3s)
+  lagrangian dual_seed0: raw cost 383.7 viol-steps 0.0000 | +QP 383.7 (79.5s)
+  lagrangian fixed0.3_seed1: raw cost 381.2 viol-steps 0.0000 | +QP 381.4 (79.0s)
+  lagrangian fixed3.0_seed1: raw cost 381.2 viol-steps 0.0000 | +QP 381.4 (79.0s)
+  lagrangian fixed30.0_seed1: raw cost 381.2 viol-steps 0.0000 | +QP 381.4 (79.8s)
+  lagrangian dual_seed1: raw cost 381.2 viol-steps 0.0000 | +QP 381.4 (79.7s)
+  lagrangian fixed0.3_seed2: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.2s)
+  lagrangian fixed3.0_seed2: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.0s)
+  lagrangian fixed30.0_seed2: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.1s)
+  lagrangian dual_seed2: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.4s)
+  lagrangian fixed0.3_seed3: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.1s)
+  lagrangian fixed3.0_seed3: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.5s)
+  lagrangian fixed30.0_seed3: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.0s)
+  lagrangian dual_seed3: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (79.4s)
+  lagrangian fixed0.3_seed4: raw cost 381.0 viol-steps 0.0000 | +QP 381.0 (79.3s)
+  lagrangian fixed3.0_seed4: raw cost 381.0 viol-steps 0.0000 | +QP 381.0 (79.3s)
+  lagrangian fixed30.0_seed4: raw cost 381.0 viol-steps 0.0000 | +QP 381.0 (79.0s)
+  lagrangian dual_seed4: raw cost 381.0 viol-steps 0.0000 | +QP 381.0 (78.9s)
+  lagrangian fixed0.3_seed5: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (79.1s)
+  lagrangian fixed3.0_seed5: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (79.4s)
+  lagrangian fixed30.0_seed5: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (79.5s)
+  lagrangian dual_seed5: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (79.1s)
+  lagrangian fixed0.3_seed6: raw cost 382.0 viol-steps 0.0000 | +QP 382.1 (78.9s)
+  lagrangian fixed3.0_seed6: raw cost 382.0 viol-steps 0.0000 | +QP 382.1 (80.1s)
+  lagrangian fixed30.0_seed6: raw cost 382.0 viol-steps 0.0000 | +QP 382.1 (79.3s)
+  lagrangian dual_seed6: raw cost 382.0 viol-steps 0.0000 | +QP 382.1 (79.5s)
+  lagrangian fixed0.3_seed7: raw cost 381.5 viol-steps 0.0000 | +QP 381.4 (79.3s)
+  lagrangian fixed3.0_seed7: raw cost 381.5 viol-steps 0.0000 | +QP 381.4 (78.7s)
+  lagrangian fixed30.0_seed7: raw cost 381.5 viol-steps 0.0000 | +QP 381.4 (86.7s)
+  lagrangian dual_seed7: raw cost 381.5 viol-steps 0.0000 | +QP 381.4 (89.8s)
+  lagrangian fixed0.3_seed8: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (84.8s)
+  lagrangian fixed3.0_seed8: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (85.8s)
+  lagrangian fixed30.0_seed8: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (85.7s)
+  lagrangian dual_seed8: raw cost 381.5 viol-steps 0.0000 | +QP 381.5 (89.4s)
+  lagrangian fixed0.3_seed9: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (89.8s)
+  lagrangian fixed3.0_seed9: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (83.9s)
+  lagrangian fixed30.0_seed9: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (86.0s)
+  lagrangian dual_seed9: raw cost 381.4 viol-steps 0.0000 | +QP 381.4 (90.0s)
+  td3 seed0: raw cost 580.8 viol-steps 0.0005 (|v|+|s| 0.000816, Vmin 0.976) | +QP 579.3 (158s)
+  td3 seed1: raw cost 582.7 viol-steps 0.0036 (|v|+|s| 0.00839, Vmin 0.976) | +QP 575.7 (162s)
+  td3 seed2: raw cost 528.7 viol-steps 0.0034 (|v|+|s| 0.0074, Vmin 0.975) | +QP 522.1 (164s)
+  td3 seed3: raw cost 530.2 viol-steps 0.0036 (|v|+|s| 0.00446, Vmin 0.976) | +QP 525.0 (166s)
+  td3 seed4: raw cost 607.9 viol-steps 0.0031 (|v|+|s| 0.00357, Vmin 0.976) | +QP 604.8 (163s)
+  td3 seed5: raw cost 558.0 viol-steps 0.0018 (|v|+|s| 0.00636, Vmin 0.976) | +QP 553.9 (164s)
+  td3 seed6: raw cost 565.1 viol-steps 0.0047 (|v|+|s| 0.00824, Vmin 0.976) | +QP 557.3 (161s)
+  td3 seed7: raw cost 550.0 viol-steps 0.0023 (|v|+|s| 0.00264, Vmin 0.976) | +QP 547.4 (161s)
+  td3 seed8: raw cost 547.6 viol-steps 0.0039 (|v|+|s| 0.00684, Vmin 0.976) | +QP 540.6 (163s)
+  td3 seed9: raw cost 636.3 viol-steps 0.0018 (|v|+|s| 0.00404, Vmin 0.975) | +QP 632.4 (162s)
+[time] baselines: 6082.4s
+saved docs/study_new/matched/e2e_ieee33_caltech_random_matched.json | total wall 6552.9 s

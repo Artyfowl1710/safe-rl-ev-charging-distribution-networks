@@ -1,0 +1,207 @@
+{
+  "bootstrap_seed": 20261109,
+  "bootstrap_draws": 20000,
+  "per_interval_tail": 0.0015625,
+  "family": [
+    {
+      "source": "docs\\study_new\\matched\\e2e_ieee33_caltech_random_matched.json",
+      "episodes": 20,
+      "policy_seeds_per_learned_method": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "variants": {
+        "fixed0.3": {
+          "difference_usd_per_episode": -2.153711630614133,
+          "difference_pct": -0.5642589212603188,
+          "bootstrap_interval_pct": [
+            -2.035805047636309,
+            1.0348503338940709
+          ]
+        },
+        "fixed3.0": {
+          "difference_usd_per_episode": -2.153711630614133,
+          "difference_pct": -0.5642589212603188,
+          "bootstrap_interval_pct": [
+            -2.035805047636309,
+            1.0348503338940709
+          ]
+        },
+        "fixed30.0": {
+          "difference_usd_per_episode": -2.153711630614133,
+          "difference_pct": -0.5642589212603188,
+          "bootstrap_interval_pct": [
+            -2.035805047636309,
+            1.0348503338940709
+          ]
+        },
+        "dual": {
+          "difference_usd_per_episode": -2.153711630614133,
+          "difference_pct": -0.5642589212603188,
+          "bootstrap_interval_pct": [
+            -2.035805047636309,
+            1.0348503338940709
+          ]
+        }
+      }
+    },
+    {
+      "source": "docs\\study_new\\matched\\e2e_ieee33_jpl_random_matched.json",
+      "episodes": 20,
+      "policy_seeds_per_learned_method": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "variants": {
+        "fixed0.3": {
+          "difference_usd_per_episode": -0.2383654645617746,
+          "difference_pct": -0.0341949575746292,
+          "bootstrap_interval_pct": [
+            -1.010902391095538,
+            1.616255604814962
+          ]
+        },
+        "fixed3.0": {
+          "difference_usd_per_episode": -53.06451784370954,
+          "difference_pct": -7.07617506371786,
+          "bootstrap_interval_pct": [
+            -10.73498013002718,
+            -4.687062206743427
+          ]
+        },
+        "fixed30.0": {
+          "difference_usd_per_episode": -257.67782410591724,
+          "difference_pct": -26.995616535050715,
+          "bootstrap_interval_pct": [
+            -31.864902174853498,
+            -22.844064159136927
+          ]
+        },
+        "dual": {
+          "difference_usd_per_episode": -7.420320657599771,
+          "difference_pct": -1.053634032023354,
+          "bootstrap_interval_pct": [
+            -2.0555248863280826,
+            -0.14822850049431882
+          ]
+        }
+      }
+    },
+    {
+      "source": "docs\\study_new\\matched\\e2e_ieee69_caltech_random_matched.json",
+      "episodes": 20,
+      "policy_seeds_per_learned_method": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "variants": {
+        "fixed0.3": {
+          "difference_usd_per_episode": -7.328968642309954,
+          "difference_pct": -1.6189779537954974,
+          "bootstrap_interval_pct": [
+            -3.440723613951941,
+            0.28202104561789254
+          ]
+        },
+        "fixed3.0": {
+          "difference_usd_per_episode": -53.82002803082537,
+          "difference_pct": -10.781641554790934,
+          "bootstrap_interval_pct": [
+            -15.598685272936422,
+            -7.538615163458812
+          ]
+        },
+        "fixed30.0": {
+          "difference_usd_per_episode": -198.60994075042274,
+          "difference_pct": -30.841391765280758,
+          "bootstrap_interval_pct": [
+            -39.55210665547013,
+            -23.877571236991685
+          ]
+        },
+        "dual": {
+          "difference_usd_per_episode": -12.677738998245076,
+          "difference_pct": -2.7678245092923826,
+          "bootstrap_interval_pct": [
+            -4.919757712052716,
+            -1.3921456032546018
+          ]
+        }
+      }
+    },
+    {
+      "source": "docs\\study_new\\matched\\e2e_ieee69_jpl_random_matched.json",
+      "episodes": 20,
+      "policy_seeds_per_learned_method": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "variants": {
+        "fixed0.3": {
+          "difference_usd_per_episode": -6.761756647290068,
+          "difference_pct": -0.5748014915783695,
+          "bootstrap_interval_pct": [
+            -1.1700494180538301,
+            -0.2687244599036393
+          ]
+        },
+        "fixed3.0": {
+          "difference_usd_per_episode": -110.4686942658875,
+          "difference_pct": -8.629889844537875,
+          "bootstrap_interval_pct": [
+            -18.832740718822734,
+            -3.8459778230122996
+          ]
+        },
+        "fixed30.0": {
+          "difference_usd_per_episode": -340.3416254644641,
+          "difference_pct": -22.54002141510868,
+          "bootstrap_interval_pct": [
+            -34.55215465140139,
+            -15.571301640269597
+          ]
+        },
+        "dual": {
+          "difference_usd_per_episode": -67.67235292963429,
+          "difference_pct": -5.46947009794515,
+          "bootstrap_interval_pct": [
+            -13.871093507527831,
+            -1.797763317217607
+          ]
+        }
+      }
+    }
+  ]
+}

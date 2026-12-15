@@ -78,3 +78,11 @@ Fig. 1 redrawn as a two-lane architecture diagram; Tables II (40 extra days), V 
 
 ## v25
 - Checked e2e_pathwise.py: all dispatch-cost runs (run_live, line ~184) use the static calibrated margin; ACI runs only in the --cert block and the attack runs. Abstract, Fig. 1 (+caption), Protocol, Sec. II-A and Sec. III-D now say so; ACI described as evaluated separately.
+
+## v26
+- Foresight list reordered per world (2.75, 0.42, 2.54, 1.29); abstract keeps 0.4-2.7 (max gain is 2.747, which rounds to 2.7 at one decimal). Recent-days refinement: "at most 0.5 points" (max 0.452).
+- Table III: MPC-1 column added; caption "replanning every step"; MPC-full column now the replan-1 values (-2.4, 0.0, +5.5, -4.8) and the 69/Caltech sentence (-1.1% [-3.2, +1.0], 4.8 of 5.8 points). NOTE: these nominal replan-1 numbers were supplied by the author from the terminal log; the JSON files (mpc_full_replan1_<case>.json) are not in this package. Archive them under results/ before submission. Setup no longer distinguishes nominal vs departure MPC replanning.
+- Fig. 5 caption: "tuned reference" -> "reference".
+- References: bibitem order fixed so [31] (Fan) is cited before [32] (Su).
+- 40+40 fresh days (33/Caltech): the 80-day sentence is now an approximate inverse-variance combination (-1.0% [-2.0, -0.03]) because per-day costs were not stored; the untraceable pooled-60-day sentence was removed.
+- Impedance paragraph: states static margin; adds ACI certificate-run results (8.2-8.3% at 1.6x on 33/JPL at a cost of $717 -> $1286; 69/JPL unchanged). Reference violation numbers verified against full_cuda/e2e_*shift*.json.

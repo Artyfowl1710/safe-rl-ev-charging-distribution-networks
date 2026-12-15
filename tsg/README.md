@@ -3,7 +3,7 @@
 Code, saved policies, raw results and paper source for
 
 > **Residual Learning for EV Charging Dispatch with a Differentiable Twin and Quadratic-Program Projection**
-> M. Khatri, R. Kolluri. Manuscript under review (IEEE Transactions on Smart Grid). Compiled PDF: [`paper/TSG_paper_v25.pdf`](paper/TSG_paper_v25.pdf), LaTeX: [`paper/main.tex`](paper/main.tex).
+> M. Khatri, R. Kolluri. Manuscript under review (IEEE Transactions on Smart Grid). Compiled PDF: [`paper/TSG_paper_v26.pdf`](paper/TSG_paper_v26.pdf), LaTeX: [`paper/main.tex`](paper/main.tex).
 
 This folder (`tsg/`) is self-contained and independent of the rest of the repository (the older federated V2G project at the repository root).
 It reuses the library name `pifsrl`, but the copy in `tsg/code/pifsrl/` is the one the paper uses.

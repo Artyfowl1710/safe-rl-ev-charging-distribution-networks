@@ -86,3 +86,11 @@ Fig. 1 redrawn as a two-lane architecture diagram; Tables II (40 extra days), V 
 - References: bibitem order fixed so [31] (Fan) is cited before [32] (Su).
 - 40+40 fresh days (33/Caltech): the 80-day sentence is now an approximate inverse-variance combination (-1.0% [-2.0, -0.03]) because per-day costs were not stored; the untraceable pooled-60-day sentence was removed.
 - Impedance paragraph: states static margin; adds ACI certificate-run results (8.2-8.3% at 1.6x on 33/JPL at a cost of $717 -> $1286; 69/JPL unchanged). Reference violation numbers verified against full_cuda/e2e_*shift*.json.
+
+## v27 (full read-through audit)
+- Citation numbering: bibitems reordered so first appearance is in order ([20] ACN etc. were out of order).
+- Noise-aware retraining sentence now also notes the small gain on IEEE-69/Caltech (0.2-0.6 points).
+- Reproducibility sentence no longer promises a SHA-256 manifest / REPRODUCE.md (points to the repository README).
+- Billing paragraph punctuation fixed; reference-rule paragraph now says the selection is for the random split (chronological 69/Caltech selects EDF cap 0.35, verified in JSON); legacy v1 protocol clause restored (Fig. 4 row).
+- Verified against JSON: test-date gaps (18/21/7 days), first-batch 40-day results and day counts, load-error violation rates, TD3/POCS ranges, reference-rule kinds.
+- Trimmed non-numeric sentences to stay at 10 pages.
